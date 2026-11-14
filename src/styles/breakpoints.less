@@ -1,0 +1,11 @@
+// Mobile-first breakpoints: write styles for phones by default, then layer larger screens on top.
+// Use in any component stylesheet:
+//   @import 'breakpoints';
+//   .grid { display: grid; @media @{tablet} { grid-template-columns: 1fr 1fr; } }
+
+@tablet: ~'(min-width: 768px)';
+@desktop: ~'(min-width: 1024px)';
+@wide: ~'(min-width: 1440px)';
+
+@phone-only: ~'(max-width: 767.98px)';
+@touch: ~'(hover: none) and (pointer: coarse)';
