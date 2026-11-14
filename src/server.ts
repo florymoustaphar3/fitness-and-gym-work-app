@@ -1,3 +1,4 @@
+import { isDevMode } from '@angular/core';
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -28,6 +29,8 @@ app.use(
         objectSrc: ["'none'"],
         scriptSrc: ["'self'"],
         scriptSrcAttr: ["'none'"],
+        // The dev server (Vite) starts a blob: worker to reconnect after restarts; production stays strict.
+        workerSrc: isDevMode() ? ["'self'", 'blob:'] : ["'self'"],
         // Angular injects component styles as inline <style> elements.
         styleSrc: ["'self'", "'unsafe-inline'"],
       },
