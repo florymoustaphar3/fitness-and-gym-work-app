@@ -9,20 +9,20 @@
     radial-gradient(ellipse 45% 35% at 50% 0%, fade(@color-primary, 10%), transparent 55%),
     linear-gradient(180deg, #121212 0%, @color-dark 100%);
   color: @color-text-on-dark;
-  padding: 72px 16px 96px;
+  padding: 48px 0 56px;
 
   @media (min-width: @breakpoint-desktop) {
-    padding: 96px 32px 120px;
+    padding: 64px 0 72px;
   }
 }
 
 .plans-header {
-  max-width: @header-max-width;
-  margin: 0 auto 40px;
+  .page-container();
+  margin-bottom: 28px;
   text-align: center;
 
   @media (min-width: @breakpoint-desktop) {
-    margin-bottom: 52px;
+    margin-bottom: 36px;
   }
 }
 
@@ -92,12 +92,10 @@
 }
 
 .plans-list {
+  .page-container();
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  max-width: @header-max-width;
-  margin: 0 auto;
-  padding: 0;
   list-style: none;
 
   @media (min-width: @breakpoint-tablet) {
