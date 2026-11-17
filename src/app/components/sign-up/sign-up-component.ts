@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 type AuthMode = 'signup' | 'login';
 
@@ -13,7 +12,7 @@ interface CommunityFeature {
 
 @Component({
   selector: 'app-signup',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   templateUrl: './sign-up-component.html',
   styleUrl: './sign-up-component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -32,7 +32,7 @@
     </button>
 
     <div id="main-menu" class="menu-main" [class.menu-main-open]="menuOpen()">
-      <nav aria-label="Main">
+      <nav class="nav-shell" aria-label="Main">
         <ul class="nav-main">
           @for (item of navItems; track item.label) {
             <li
