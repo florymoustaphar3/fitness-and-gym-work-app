@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FitnessToolsComponent } from '../../components/fitness-tools/fitness-tools-component';
 import { HeroComponent } from '../../components/hero/hero-component';
+import { PersonalTrainersComponent } from '../../components/personal-trainers/personal-trainers-component';
 import { PlansComponent } from '../../components/plans/plans-component';
 import { ServicesComponent } from '../../components/services/services-component';
 import { StatsComponent } from '../../components/stats/stats-component';
@@ -13,6 +14,7 @@ import { StatsComponent } from '../../components/stats/stats-component';
     ServicesComponent,
     PlansComponent,
     FitnessToolsComponent,
+    PersonalTrainersComponent,
   ],
   templateUrl: './home-component-page.html',
   styleUrl: './home-component-page.less',

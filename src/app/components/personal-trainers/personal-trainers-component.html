@@ -1,0 +1,88 @@
+<section class="trainers-main" aria-labelledby="trainers-title">
+  <div class="trainers-top">
+    <h2 id="trainers-title" class="trainers-title">
+      Meet Our <span class="trainers-title-accent">Trainers</span>
+    </h2>
+
+    <div class="trainers-controls">
+      <div class="trainers-nav" role="group" aria-label="Browse trainers">
+        <button
+          type="button"
+          class="trainers-nav-btn"
+          (click)="previous()"
+          [disabled]="!canGoPrevious()"
+          aria-label="Previous trainers"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="trainers-nav-btn"
+          (click)="next()"
+          [disabled]="!canGoNext()"
+          aria-label="Next trainers"
+        >
+          →
+        </button>
+      </div>
+
+      <div class="trainers-dots" role="tablist" aria-label="Trainer slides">
+        @for (trainer of trainers; track trainer.id; let i = $index) {
+          <button
+            type="button"
+            class="trainers-dot"
+            [class.trainers-dot-active]="activeDot() === i"
+            (click)="goToDot(i)"
+            [attr.aria-label]="'Show ' + trainer.name"
+          ></button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <p class="trainers-intro">
+    Meet a few of our expert coaches ready to guide your training and keep you accountable.
+  </p>
+
+  <div
+    #trainersViewport
+    class="trainers-viewport"
+    (scroll)="onScroll()"
+    tabindex="0"
+    aria-label="Personal trainers carousel"
+  >
+    <ul class="trainers-track">
+      @for (trainer of trainers; track trainer.id) {
+        <li class="trainer-card">
+          <div class="trainer-media">
+            <span class="trainer-glow" aria-hidden="true"></span>
+            <span class="trainer-watermark" aria-hidden="true">Fitness Trainer</span>
+            <img
+              class="trainer-image"
+              [src]="trainer.image"
+              [alt]="trainer.name"
+              width="480"
+              height="640"
+            />
+          </div>
+
+          <div class="trainer-body">
+            <h3 class="trainer-name">{{ trainer.name }}</h3>
+            <p class="trainer-role">{{ trainer.role }}</p>
+            <a class="trainer-link" [routerLink]="trainer.link">
+              Learn More
+              <span class="trainer-link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="trainers-footer">
+    <a class="trainers-view-all" routerLink="/coaching">
+      View All
+      <span aria-hidden="true">›</span>
+    </a>
+  </div>
+</section>
