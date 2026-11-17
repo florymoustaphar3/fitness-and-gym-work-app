@@ -1,0 +1,141 @@
+<section class="signup-main" aria-labelledby="signup-title">
+  <div class="signup-stage">
+    <div class="signup-copy">
+      <h2 id="signup-title" class="signup-title">
+        Join Our <span class="signup-title-accent">Fitness Community</span>
+      </h2>
+      <p class="signup-intro">
+        Get access to personalized plans, expert coaching, and a supportive community that helps you
+        stay consistent and reach your goals.
+      </p>
+
+      <ul class="signup-features">
+        @for (feature of features; track feature.titleAccent) {
+          <li class="signup-feature">
+            <h3 class="signup-feature-title">
+              @if (feature.titleLead) {
+                <span>{{ feature.titleLead }} </span>
+              }
+              <span class="signup-feature-accent">{{ feature.titleAccent }}</span>
+              @if (feature.titleTail) {
+                <span> {{ feature.titleTail }}</span>
+              }
+            </h3>
+            <p class="signup-feature-text">{{ feature.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="signup-panel">
+      <div class="signup-tabs" role="tablist" aria-label="Account options">
+        <button
+          type="button"
+          class="signup-tab"
+          role="tab"
+          [class.signup-tab-active]="mode() === 'signup'"
+          [attr.aria-selected]="mode() === 'signup'"
+          (click)="setMode('signup')"
+        >
+          Sign Up
+        </button>
+        <button
+          type="button"
+          class="signup-tab"
+          role="tab"
+          [class.signup-tab-active]="mode() === 'login'"
+          [attr.aria-selected]="mode() === 'login'"
+          (click)="setMode('login')"
+        >
+          Login
+        </button>
+      </div>
+
+      <form class="signup-form" (ngSubmit)="submit()">
+        @if (mode() === 'signup') {
+          <label class="signup-field">
+            <span class="visually-hidden">Name</span>
+            <span class="signup-field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6" />
+                <path
+                  d="M5 19c1.8-3.2 4.2-4.8 7-4.8s5.2 1.6 7 4.8"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <input
+              class="signup-input"
+              type="text"
+              name="name"
+              autocomplete="name"
+              placeholder="Enter Your Name"
+              [ngModel]="name()"
+              (ngModelChange)="name.set($event)"
+            />
+          </label>
+        }
+
+        <label class="signup-field">
+          <span class="visually-hidden">Email</span>
+          <span class="signup-field-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            class="signup-input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="Enter Your E-Mail"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            required
+          />
+        </label>
+
+        <button class="signup-submit" type="submit">
+          {{ mode() === 'signup' ? 'Sign Up' : 'Login' }}
+        </button>
+      </form>
+
+      <div class="signup-divider" aria-hidden="true">
+        <span class="signup-divider-line"></span>
+        <span class="signup-divider-text">Or</span>
+        <span class="signup-divider-line"></span>
+      </div>
+
+      <button class="signup-google" type="button" (click)="signUpWithGoogle()">
+        <span class="signup-google-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="#EA4335"
+              d="M12 10.2v3.6h5.1c-.2 1.2-.9 2.3-1.9 3l3.1 2.4c1.8-1.7 2.9-4.1 2.9-7 0-.7-.1-1.3-.2-1.9H12z"
+            />
+            <path
+              fill="#34A853"
+              d="M6.6 14.3l-.9.7-2.5 1.9C4.9 19.5 8.2 21.5 12 21.5c2.7 0 4.9-.9 6.5-2.4l-3.1-2.4c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1z"
+            />
+            <path
+              fill="#4A90E2"
+              d="M3.2 7.1C2.4 8.6 2 10.2 2 12s.4 3.4 1.2 4.9l3.4-2.6C6.2 13.5 6 12.8 6 12s.2-1.5.6-2.3L3.2 7.1z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M12 5.5c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 2.6 14.7 1.5 12 1.5 8.2 1.5 4.9 3.5 3.2 7.1l3.4 2.6C7.2 7.2 9.4 5.5 12 5.5z"
+            />
+          </svg>
+        </span>
+        {{ mode() === 'signup' ? 'Sign Up With Google' : 'Login With Google' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="signup-faq">
+    <a class="signup-faq-link" routerLink="/faq">FAQ</a>
+  </div>
+</section>

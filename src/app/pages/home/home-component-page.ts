@@ -5,6 +5,7 @@ import { HeroComponent } from '../../components/hero/hero-component';
 import { PersonalTrainersComponent } from '../../components/personal-trainers/personal-trainers-component';
 import { PlansComponent } from '../../components/plans/plans-component';
 import { ServicesComponent } from '../../components/services/services-component';
+import { SignUpComponent } from '../../components/sign-up/sign-up-component';
 import { StatsComponent } from '../../components/stats/stats-component';
 
 @Component({
@@ -17,6 +18,7 @@ import { StatsComponent } from '../../components/stats/stats-component';
     FitnessToolsComponent,
     PersonalTrainersComponent,
     BlogPostsComponent,
+    SignUpComponent,
   ],
   templateUrl: './home-component-page.html',
   styleUrl: './home-component-page.less',
