@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { BlogPostsComponent } from '../../components/blog-posts/blog-posts-component';
 import { FitnessToolsComponent } from '../../components/fitness-tools/fitness-tools-component';
 import { HeroComponent } from '../../components/hero/hero-component';
 import { PersonalTrainersComponent } from '../../components/personal-trainers/personal-trainers-component';
@@ -15,6 +16,7 @@ import { StatsComponent } from '../../components/stats/stats-component';
     PlansComponent,
     FitnessToolsComponent,
     PersonalTrainersComponent,
+    BlogPostsComponent,
   ],
   templateUrl: './home-component-page.html',
   styleUrl: './home-component-page.less',
