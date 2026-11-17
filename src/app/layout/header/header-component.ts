@@ -1,0 +1,73 @@
+import { ChangeDetectionStrategy, Component, ElementRef, inject, output, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
+interface NavLink {
+  label: string;
+  path: string;
+}
+
+interface NavItem extends NavLink {
+  children?: NavLink[];
+}
+
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink, RouterLinkActive],
+  templateUrl: './header-component.html',
+  styleUrl: './header-component.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:click)': 'closeIfOutside($event)',
+    '(document:keydown.escape)': 'closeAll()',
+  },
+})
+export class HeaderComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  readonly searchRequested = output<void>();
+
+  protected readonly navItems: NavItem[] = [
+    { label: 'Home', path: '/' },
+    {
+      label: 'Programs',
+      path: '/programs',
+      children: [
+        { label: 'Strength Training', path: '/programs/strength' },
+        { label: 'Weight Loss', path: '/programs/weight-loss' },
+        { label: 'Cardio & Endurance', path: '/programs/cardio' },
+      ],
+    },
+    {
+      label: 'Coaching',
+      path: '/coaching',
+      children: [
+        { label: 'Personal Coaching', path: '/coaching/personal' },
+        { label: 'Online Coaching', path: '/coaching/online' },
+      ],
+    },
+    { label: 'Membership', path: '/membership' },
+    { label: 'About Us', path: '/about' },
+  ];
+
+  protected readonly menuOpen = signal(false);
+  protected readonly openDropdown = signal<string | null>(null);
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected toggleDropdown(label: string): void {
+    this.openDropdown.update((current) => (current === label ? null : label));
+  }
+
+  protected closeAll(): void {
+    this.menuOpen.set(false);
+    this.openDropdown.set(null);
+  }
+
+  protected closeIfOutside(event: Event): void {
+    if (!this.host.nativeElement.contains(event.target as Node)) {
+      this.closeAll();
+    }
+  }
+}

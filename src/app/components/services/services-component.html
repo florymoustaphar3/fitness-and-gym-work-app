@@ -1,0 +1,32 @@
+<section class="services-main" aria-labelledby="services-title">
+  <header class="services-header">
+    <h2 id="services-title" class="services-title">
+      Our <span class="services-title-accent">Services</span>
+    </h2>
+    <p class="services-intro">
+      Access all of our services in one place. Take a look and choose whichever fits your goals.
+    </p>
+  </header>
+
+  <ul class="services-list">
+    @for (service of services; track service.name) {
+      <li class="service-card">
+        <div class="service-body">
+          <h3 class="service-name">{{ service.name }}</h3>
+          <p class="service-text">{{ service.text }}</p>
+          <a class="service-link" [routerLink]="service.link">
+            Learn More
+            <span class="service-link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <img
+          class="service-image"
+          [src]="service.image"
+          [alt]="service.imageAlt"
+          width="640"
+          height="420"
+        />
+      </li>
+    }
+  </ul>
+</section>

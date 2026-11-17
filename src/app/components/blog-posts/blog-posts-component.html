@@ -1,0 +1,106 @@
+<section class="blog-main" aria-labelledby="blog-title">
+  <div class="blog-top">
+    <h2 id="blog-title" class="blog-title">
+      Fitmaker <span class="blog-title-accent">Blog Posts</span>
+    </h2>
+
+    <div class="blog-controls">
+      <div class="blog-nav" role="group" aria-label="Browse blog posts">
+        <button
+          type="button"
+          class="blog-nav-btn"
+          (click)="previous()"
+          [disabled]="!canGoPrevious()"
+          aria-label="Previous posts"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="blog-nav-btn"
+          (click)="next()"
+          [disabled]="!canGoNext()"
+          aria-label="Next posts"
+        >
+          →
+        </button>
+      </div>
+      <div class="blog-progress" aria-hidden="true">
+        <span class="blog-progress-fill" [style.width.%]="progress()"></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="blog-intro">
+    Discover essential tips to maximize your workout results and reach your fitness goals faster.
+  </p>
+
+  @if (featuredPost(); as featured) {
+    <div class="blog-grid">
+      <article class="blog-card blog-card-featured">
+        <img
+          class="blog-card-image"
+          [src]="featured.image"
+          [alt]="featured.title"
+          width="900"
+          height="1100"
+        />
+        <div class="blog-card-overlay">
+          <h3 class="blog-card-title">{{ featured.title }}</h3>
+          <div class="blog-card-meta">
+            <div class="blog-card-tags">
+              @if (featured.date) {
+                <span class="blog-card-tag">
+                  <span class="blog-card-tag-icon" aria-hidden="true">◷</span>
+                  {{ featured.date }}
+                </span>
+              }
+              <span class="blog-card-tag">
+                <span class="blog-card-tag-icon" aria-hidden="true">◉</span>
+                {{ featured.category }}
+              </span>
+            </div>
+            <a class="blog-card-link" [routerLink]="featured.link">
+              Learn More
+              <span class="blog-card-link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="blog-side">
+        @for (post of gridPosts(); track post.id) {
+          <article class="blog-card">
+            <img
+              class="blog-card-image"
+              [src]="post.image"
+              [alt]="post.title"
+              width="700"
+              height="480"
+            />
+            <div class="blog-card-overlay">
+              <h3 class="blog-card-title">{{ post.title }}</h3>
+              <div class="blog-card-meta">
+                <span class="blog-card-tag">
+                  <span class="blog-card-tag-icon" aria-hidden="true">◉</span>
+                  {{ post.category }}
+                </span>
+                <a class="blog-card-link" [routerLink]="post.link">
+                  Learn More
+                  <span class="blog-card-link-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="blog-footer">
+    <a class="blog-view-all" routerLink="/blog">
+      View All
+      <span aria-hidden="true">›</span>
+    </a>
+  </div>
+</section>

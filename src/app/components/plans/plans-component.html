@@ -1,0 +1,65 @@
+<section class="plans-main" aria-labelledby="plans-title">
+  <header class="plans-header">
+    <h2 id="plans-title" class="plans-title">
+      Our <span class="plans-title-accent">Plans</span>
+    </h2>
+    <p class="plans-intro">
+      Select the plan that suits your fitness goals and let our expert coaches guide you every step
+      of the way.
+    </p>
+
+    <div class="plans-toggle" role="group" aria-label="Billing cycle">
+      <button
+        type="button"
+        class="plans-toggle-btn"
+        [class.plans-toggle-btn-active]="billingCycle() === 'monthly'"
+        (click)="setBillingCycle('monthly')"
+      >
+        Monthly
+      </button>
+      <button
+        type="button"
+        class="plans-toggle-btn"
+        [class.plans-toggle-btn-active]="billingCycle() === 'annual'"
+        (click)="setBillingCycle('annual')"
+      >
+        Annually
+      </button>
+    </div>
+  </header>
+
+  <ul class="plans-list">
+    @for (plan of displayPlans(); track plan.id) {
+      <li class="plan-card" [class.plan-card-featured]="plan.featured">
+        <div class="plan-top">
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <p class="plan-text">{{ plan.description }}</p>
+        </div>
+
+        <ul class="plan-features">
+          @for (feature of plan.features; track feature) {
+            <li class="plan-feature">
+              <span class="plan-feature-mark" aria-hidden="true"></span>
+              <span>{{ feature }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="plan-footer">
+          <p class="plan-price">
+            <span class="plan-price-value">{{ plan.price }}$</span>
+            <span class="plan-price-unit">{{ plan.periodLabel }}</span>
+          </p>
+          <a
+            class="plan-cta"
+            [class.plan-cta-featured]="plan.featured"
+            routerLink="/signup"
+            [queryParams]="{ plan: plan.id, billing: billingCycle() }"
+          >
+            Choose This Plan
+          </a>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,43 @@
+---
+description: Angular component and page file naming conventions
+alwaysApply: true
+---
+
+# Angular naming
+
+Every UI piece lives in its own folder. File names must follow this pattern:
+
+## Components (`src/app/components/**`, `src/app/layout/**`)
+
+- Files: `{name}-component.ts`, `{name}-component.html`, `{name}-component.less`
+- Class: `{Name}Component` (e.g. `HeroComponent`)
+- Spec: `{name}-component.spec.ts`
+
+```
+components/hero/
+  hero-component.ts
+  hero-component.html
+  hero-component.less
+```
+
+## Pages (`src/app/pages/**`)
+
+- Files: `{name}-component-page.ts`, `{name}-component-page.html`, `{name}-component-page.less`
+- Class: `{Name}ComponentPage` (e.g. `HomeComponentPage`)
+- Pages only compose components; put section UI in `components/`
+
+```
+pages/home/
+  home-component-page.ts
+  home-component-page.html
+  home-component-page.less
+```
+
+## Root app
+
+- `app-component.ts` / `.html` / `.less` with class `AppComponent`
+
+## Do not
+
+- Use bare names like `hero.ts`, `home.ts`, or `header.ts`
+- Put large section markup/styles inside a page file

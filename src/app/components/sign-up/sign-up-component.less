@@ -1,0 +1,318 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+}
+
+.signup-main {
+  background:
+    radial-gradient(ellipse 45% 40% at 15% 20%, fade(@color-primary, 12%), transparent 55%),
+    linear-gradient(180deg, @color-dark 0%, #101010 100%);
+  color: @color-text-on-dark;
+  padding: 72px 16px 64px;
+
+  @media (min-width: @breakpoint-desktop) {
+    padding: 96px 32px 72px;
+  }
+}
+
+.signup-stage {
+  display: grid;
+  gap: 36px;
+  max-width: @header-max-width;
+  margin: 0 auto;
+
+  @media (min-width: @breakpoint-desktop) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+    align-items: center;
+  }
+}
+
+.signup-title {
+  margin: 0;
+  font-family: @font-display;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+
+  @media (min-width: @breakpoint-desktop) {
+    font-size: 48px;
+  }
+}
+
+.signup-title-accent {
+  color: @color-primary;
+}
+
+.signup-intro {
+  max-width: 460px;
+  margin: 16px 0 0;
+  font-family: @font-body;
+  font-size: 15px;
+  line-height: 1.65;
+  color: @color-text-muted-on-dark;
+}
+
+.signup-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: @breakpoint-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.signup-feature {
+  padding: 18px 16px;
+  border: 1px solid fade(@color-primary, 18%);
+  border-radius: @radius;
+  background: fade(@color-black, 45%);
+}
+
+.signup-feature-title {
+  margin: 0;
+  font-family: @font-display;
+  font-size: 16px;
+  font-weight: 700;
+  color: @color-text-on-dark;
+}
+
+.signup-feature-accent {
+  color: @color-primary;
+}
+
+.signup-feature-text {
+  margin: 8px 0 0;
+  font-family: @font-body;
+  font-size: 13px;
+  line-height: 1.55;
+  color: @color-text-muted-on-dark;
+}
+
+.signup-panel {
+  padding: 28px 22px;
+  border: 1px solid fade(@color-primary, 35%);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, fade(@color-primary, 16%) 0%, fade(@color-black, 55%) 55%),
+    fade(@color-black, 60%);
+  box-shadow: 0 18px 40px fade(@color-black, 35%);
+
+  @media (min-width: @breakpoint-desktop) {
+    padding: 32px 28px;
+  }
+}
+
+.signup-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.signup-tab {
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: @color-text-muted-on-dark;
+  font-family: @font-body;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: @color-text-on-dark;
+  }
+}
+
+.signup-tab-active {
+  color: @color-text-on-dark;
+  border-bottom-color: @color-primary;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signup-field {
+  position: relative;
+  display: block;
+}
+
+.signup-field-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: fade(@color-text-on-dark, 70%);
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.signup-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px 12px 42px;
+  border: 1px solid fade(@color-white, 55%);
+  border-radius: @radius;
+  background: fade(@color-black, 35%);
+  color: @color-text-on-dark;
+  font-family: @font-body;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: fade(@color-text-on-dark, 55%);
+  }
+
+  &:focus {
+    border-color: @color-primary-light;
+  }
+}
+
+.signup-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: @radius;
+  background: @color-primary;
+  color: @color-text-on-dark;
+  font-family: @font-body;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px fade(@color-primary, 28%);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: darken(@color-primary, 6%);
+    transform: translateY(-1px);
+  }
+}
+
+.signup-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.signup-divider-line {
+  flex: 1;
+  height: 1px;
+  background: fade(@color-white, 22%);
+}
+
+.signup-divider-text {
+  font-family: @font-body;
+  font-size: 13px;
+  color: @color-text-muted-on-dark;
+}
+
+.signup-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid fade(@color-white, 55%);
+  border-radius: @radius;
+  background: transparent;
+  color: @color-text-on-dark;
+  font-family: @font-body;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    background: fade(@color-white, 6%);
+    border-color: @color-white;
+  }
+}
+
+.signup-google-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.signup-faq {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.signup-faq-link {
+  font-family: @font-display;
+  font-size: 18px;
+  font-weight: 700;
+  color: @color-text-on-dark;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: @color-primary-light;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup-submit,
+  .signup-google,
+  .signup-tab,
+  .signup-input,
+  .signup-faq-link {
+    transition: none;
+  }
+
+  .signup-submit:hover {
+    transform: none;
+  }
+}
