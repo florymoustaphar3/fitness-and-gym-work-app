@@ -1,0 +1,14 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { HeroComponent } from '../../components/hero/hero-component';
+import { PlansComponent } from '../../components/plans/plans-component';
+import { ServicesComponent } from '../../components/services/services-component';
+import { StatsComponent } from '../../components/stats/stats-component';
+
+@Component({
+  selector: 'app-home-page',
+  imports: [HeroComponent, StatsComponent, ServicesComponent, PlansComponent],
+  templateUrl: './home-component-page.html',
+  styleUrl: './home-component-page.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class HomeComponentPage {}

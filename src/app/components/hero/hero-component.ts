@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-home',
+  selector: 'app-hero',
   imports: [RouterLink],
-  templateUrl: './home.html',
-  styleUrl: './home.less',
+  templateUrl: './hero-component.html',
+  styleUrl: './hero-component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Home {}
+export class HeroComponent {}

@@ -1,0 +1,13 @@
+<section class="stats-main" aria-label="FitMaker stats">
+  <ul class="stats-list">
+    @for (stat of stats; track stat.label) {
+      <li class="stats-item">
+        <p class="stats-heading">
+          <span class="stats-value">{{ stat.value }}</span>
+          <span class="stats-label">{{ stat.label }}</span>
+        </p>
+        <p class="stats-text">{{ stat.text }}</p>
+      </li>
+    }
+  </ul>
+</section>

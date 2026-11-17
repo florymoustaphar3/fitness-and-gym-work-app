@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
+import { HomeComponentPage } from './pages/home/home-component-page';
 
 export const routes: Routes = [
-  { path: '', component: Home },
+  { path: '', component: HomeComponentPage },
   { path: '**', redirectTo: '' },
 ];

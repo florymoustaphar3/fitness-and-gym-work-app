@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Header } from './header';
+import { HeaderComponent } from './header-component';
 
-describe('Header', () => {
-  let fixture: ComponentFixture<Header>;
+describe('HeaderComponent', () => {
+  let fixture: ComponentFixture<HeaderComponent>;
   let element: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Header],
+      imports: [HeaderComponent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Header);
+    fixture = TestBed.createComponent(HeaderComponent);
     element = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
   });
@@ -71,6 +71,6 @@ describe('Header', () => {
     let emitted = false;
     fixture.componentInstance.searchRequested.subscribe(() => (emitted = true));
     await click('.search-btn');
-    expect(emitted).toBe(true);
+    expect(emitted).toBeTruthy();
   });
 });

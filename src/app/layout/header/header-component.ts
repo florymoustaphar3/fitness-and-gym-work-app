@@ -13,15 +13,15 @@ interface NavItem extends NavLink {
 @Component({
   selector: 'app-header',
   imports: [RouterLink, RouterLinkActive],
-  templateUrl: './header.html',
-  styleUrl: './header.less',
+  templateUrl: './header-component.html',
+  styleUrl: './header-component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'closeIfOutside($event)',
     '(document:keydown.escape)': 'closeAll()',
   },
 })
-export class Header {
+export class HeaderComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly searchRequested = output<void>();
