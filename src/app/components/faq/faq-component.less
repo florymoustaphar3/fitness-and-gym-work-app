@@ -1,0 +1,110 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+}
+
+.faq-main {
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 0%, fade(@color-primary, 14%), transparent 60%),
+    linear-gradient(180deg, #101010 0%, @color-dark 100%);
+  color: @color-text-on-dark;
+  padding: 72px 16px 96px;
+
+  @media (min-width: @breakpoint-desktop) {
+    padding: 88px 32px 112px;
+  }
+}
+
+.faq-shell {
+  max-width: @header-max-width;
+  margin: 0 auto;
+}
+
+.faq-title {
+  margin: 0 0 28px;
+  text-align: center;
+  font-family: @font-display;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  @media (min-width: @breakpoint-desktop) {
+    margin-bottom: 36px;
+    font-size: 44px;
+  }
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  border: 1px solid fade(@color-primary, 55%);
+  border-radius: @radius;
+  background: fade(@color-black, 45%);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: fade(@color-primary, 80%);
+  }
+}
+
+.faq-item-open {
+  border-color: @color-primary;
+  box-shadow: 0 10px 28px fade(@color-primary, 12%);
+}
+
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 0;
+  background: transparent;
+  color: @color-text-on-dark;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-question {
+  font-family: @font-body;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  @media (min-width: @breakpoint-desktop) {
+    font-size: 16px;
+  }
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: @color-primary-light;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-panel {
+  padding: 0 20px 18px;
+}
+
+.faq-answer {
+  margin: 0;
+  max-width: 920px;
+  font-family: @font-body;
+  font-size: 14px;
+  line-height: 1.65;
+  color: @color-text-muted-on-dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item {
+    transition: none;
+  }
+}
