@@ -22,7 +22,7 @@ app.use(
         defaultSrc: ["'self'"],
         baseUri: ["'self'"],
         connectSrc: ["'self'"],
-        fontSrc: ["'self'", 'data:'],
+        fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
         formAction: ["'self'"],
         frameAncestors: ["'none'"],
         imgSrc: ["'self'", 'data:'],
@@ -32,7 +32,9 @@ app.use(
         // The dev server (Vite) starts a blob: worker to reconnect after restarts; production stays strict.
         workerSrc: isDevMode() ? ["'self'", 'blob:'] : ["'self'"],
         // Angular injects component styles as inline <style> elements.
-        styleSrc: ["'self'", "'unsafe-inline'"],
+        // Google Fonts CSS is loaded from fonts.googleapis.com.
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        styleSrcElem: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       },
     },
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },

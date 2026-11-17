@@ -9,20 +9,20 @@
     radial-gradient(ellipse 50% 40% at 50% 0%, fade(@color-primary, 12%), transparent 60%),
     linear-gradient(180deg, @color-dark 0%, #121212 100%);
   color: @color-text-on-dark;
-  padding: 72px 16px 96px;
+  padding: 48px 0 56px;
 
   @media (min-width: @breakpoint-desktop) {
-    padding: 96px 32px 120px;
+    padding: 64px 0 72px;
   }
 }
 
 .services-header {
-  max-width: @header-max-width;
-  margin: 0 auto 40px;
+  .page-container();
+  margin-bottom: 28px;
   text-align: center;
 
   @media (min-width: @breakpoint-desktop) {
-    margin-bottom: 56px;
+    margin-bottom: 36px;
   }
 }
 
@@ -52,12 +52,10 @@
 }
 
 .services-list {
+  .page-container();
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  max-width: @header-max-width;
-  margin: 0 auto;
-  padding: 0;
   list-style: none;
 
   @media (min-width: @breakpoint-tablet) {

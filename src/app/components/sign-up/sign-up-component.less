@@ -9,18 +9,17 @@
     radial-gradient(ellipse 45% 40% at 15% 20%, fade(@color-primary, 12%), transparent 55%),
     linear-gradient(180deg, @color-dark 0%, #101010 100%);
   color: @color-text-on-dark;
-  padding: 72px 16px 64px;
+  padding: 48px 0 40px;
 
   @media (min-width: @breakpoint-desktop) {
-    padding: 96px 32px 72px;
+    padding: 64px 0 48px;
   }
 }
 
 .signup-stage {
+  .page-container();
   display: grid;
   gap: 36px;
-  max-width: @header-max-width;
-  margin: 0 auto;
 
   @media (min-width: @breakpoint-desktop) {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -274,7 +273,7 @@
 .signup-faq {
   display: flex;
   justify-content: center;
-  margin-top: 48px;
+  margin-top: 32px;
 }
 
 .signup-faq-link {

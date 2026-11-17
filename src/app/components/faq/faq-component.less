@@ -9,16 +9,15 @@
     radial-gradient(ellipse 50% 45% at 50% 0%, fade(@color-primary, 14%), transparent 60%),
     linear-gradient(180deg, #101010 0%, @color-dark 100%);
   color: @color-text-on-dark;
-  padding: 72px 16px 96px;
+  padding: 48px 0 56px;
 
   @media (min-width: @breakpoint-desktop) {
-    padding: 88px 32px 112px;
+    padding: 64px 0 72px;
   }
 }
 
 .faq-shell {
-  max-width: @header-max-width;
-  margin: 0 auto;
+  .page-container();
 }
 
 .faq-title {

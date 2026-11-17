@@ -9,21 +9,20 @@
     radial-gradient(ellipse 45% 35% at 20% 0%, fade(@color-primary, 10%), transparent 55%),
     linear-gradient(180deg, @color-dark 0%, #101010 100%);
   color: @color-text-on-dark;
-  padding: 72px 16px 96px;
+  padding: 48px 0 56px;
 
   @media (min-width: @breakpoint-desktop) {
-    padding: 96px 32px 120px;
+    padding: 64px 0 72px;
   }
 }
 
 .trainers-top {
+  .page-container();
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  max-width: @header-max-width;
-  margin: 0 auto;
 }
 
 .trainers-title {
@@ -107,8 +106,9 @@
 }
 
 .trainers-intro {
+  .page-container();
   max-width: 560px;
-  margin: 18px auto 0;
+  margin-top: 18px;
   text-align: center;
   font-family: @font-body;
   font-size: 15px;
@@ -117,8 +117,8 @@
 }
 
 .trainers-viewport {
-  max-width: @header-max-width;
-  margin: 40px auto 0;
+  .page-container();
+  margin-top: 28px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -129,7 +129,7 @@
   }
 
   @media (min-width: @breakpoint-desktop) {
-    margin-top: 52px;
+    margin-top: 36px;
   }
 }
 
@@ -268,7 +268,7 @@
 .trainers-footer {
   display: flex;
   justify-content: center;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .trainers-view-all {

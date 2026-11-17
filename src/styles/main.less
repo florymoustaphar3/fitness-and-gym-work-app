@@ -21,9 +21,27 @@
 // Shared layout tokens
 @radius: 6px;
 @header-max-width: 1280px;
+@page-gutter: 16px;
+@page-gutter-desktop: 32px;
 @z-header: 100;
 
 // Breakpoint widths (use with: @media (min-width: @breakpoint-desktop) { ... })
 @breakpoint-tablet: 768px;
 @breakpoint-desktop: 1024px;
 @breakpoint-wide: 1440px;
+
+// Use on every content row (header, section inners, footer) so widths align.
+.page-container() {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: @header-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: @page-gutter;
+  padding-right: @page-gutter;
+
+  @media (min-width: @breakpoint-desktop) {
+    padding-left: @page-gutter-desktop;
+    padding-right: @page-gutter-desktop;
+  }
+}
