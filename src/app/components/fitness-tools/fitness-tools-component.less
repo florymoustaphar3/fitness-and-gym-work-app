@@ -1,0 +1,230 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+}
+
+.tools-main {
+  background:
+    radial-gradient(ellipse 40% 30% at 80% 20%, fade(@color-primary, 10%), transparent 55%),
+    linear-gradient(180deg, #121212 0%, @color-dark 100%);
+  color: @color-text-on-dark;
+  padding: 72px 16px 96px;
+
+  @media (min-width: @breakpoint-desktop) {
+    padding: 96px 32px 120px;
+  }
+}
+
+.tools-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: @header-max-width;
+  margin: 0 auto;
+}
+
+.tools-title {
+  margin: 0;
+  font-family: @font-display;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  @media (min-width: @breakpoint-desktop) {
+    font-size: 44px;
+  }
+}
+
+.tools-title-accent {
+  color: @color-primary;
+}
+
+.tools-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 120px;
+}
+
+.tools-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tools-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid fade(@color-primary, 45%);
+  border-radius: @radius;
+  background: fade(@color-black, 40%);
+  color: @color-text-on-dark;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: fade(@color-primary, 18%);
+    border-color: @color-primary;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.tools-progress {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: fade(@color-white, 12%);
+}
+
+.tools-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: @color-primary;
+  transition: width 0.3s ease;
+}
+
+.tools-intro {
+  max-width: 560px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-family: @font-body;
+  font-size: 15px;
+  line-height: 1.6;
+  color: @color-text-muted-on-dark;
+}
+
+.tools-viewport {
+  max-width: @header-max-width;
+  margin: 40px auto 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: @breakpoint-desktop) {
+    margin-top: 52px;
+  }
+}
+
+.tools-track {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 8px 4px 16px;
+  list-style: none;
+  width: max-content;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 min(260px, 78vw);
+  padding: 28px 18px 22px;
+  border: 1px solid fade(@color-primary, 28%);
+  border-radius: @radius;
+  background: fade(@color-black, 50%);
+  box-shadow: 0 0 24px fade(@color-primary, 12%);
+  text-align: center;
+  scroll-snap-align: start;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: fade(@color-primary, 60%);
+    box-shadow: 0 12px 32px fade(@color-primary, 22%);
+  }
+
+  @media (min-width: @breakpoint-desktop) {
+    flex-basis: 280px;
+  }
+}
+
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  color: @color-text-on-dark;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.tool-name {
+  margin: 20px 0 0;
+  font-family: @font-impact;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: @color-text-on-dark;
+}
+
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-family: @font-body;
+  font-size: 14px;
+  font-weight: 600;
+  color: @color-text-on-dark;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: @color-primary-light;
+
+    .tool-link-arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.tool-link-arrow {
+  color: @color-primary;
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-progress-fill,
+  .tool-card,
+  .tool-link-arrow,
+  .tools-nav-btn {
+    transition: none;
+  }
+
+  .tool-card:hover {
+    transform: none;
+  }
+
+  .tools-viewport {
+    scroll-behavior: auto;
+  }
+}
