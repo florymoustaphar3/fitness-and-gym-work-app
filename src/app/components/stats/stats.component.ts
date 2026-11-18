@@ -8,8 +8,8 @@ interface StatItem {
 
 @Component({
   selector: 'app-stats',
-  templateUrl: './stats-component.html',
-  styleUrl: './stats-component.less',
+  templateUrl: './stats.component.html',
+  styleUrl: './stats.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatsComponent {

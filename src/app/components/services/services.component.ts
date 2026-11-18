@@ -12,8 +12,8 @@ interface ServiceItem {
 @Component({
   selector: 'app-services',
   imports: [RouterLink],
-  templateUrl: './services-component.html',
-  styleUrl: './services-component.less',
+  templateUrl: './services.component.html',
+  styleUrl: './services.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesComponent {

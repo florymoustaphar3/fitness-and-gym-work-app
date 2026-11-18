@@ -8,8 +8,8 @@ interface FaqItem {
 
 @Component({
   selector: 'app-faq',
-  templateUrl: './faq-component.html',
-  styleUrl: './faq-component.less',
+  templateUrl: './faq.component.html',
+  styleUrl: './faq.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FaqComponent {

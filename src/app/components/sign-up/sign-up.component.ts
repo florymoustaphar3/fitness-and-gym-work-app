@@ -13,8 +13,8 @@ interface CommunityFeature {
 @Component({
   selector: 'app-signup',
   imports: [FormsModule],
-  templateUrl: './sign-up-component.html',
-  styleUrl: './sign-up-component.less',
+  templateUrl: './sign-up.component.html',
+  styleUrl: './sign-up.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignUpComponent {

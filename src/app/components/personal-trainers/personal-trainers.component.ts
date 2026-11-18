@@ -19,8 +19,8 @@ interface Trainer {
 @Component({
   selector: 'app-personal-trainers',
   imports: [RouterLink],
-  templateUrl: './personal-trainers-component.html',
-  styleUrl: './personal-trainers-component.less',
+  templateUrl: './personal-trainers.component.html',
+  styleUrl: './personal-trainers.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonalTrainersComponent {

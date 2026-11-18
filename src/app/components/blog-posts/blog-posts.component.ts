@@ -14,8 +14,8 @@ interface BlogPost {
 @Component({
   selector: 'app-blog-posts',
   imports: [RouterLink],
-  templateUrl: './blog-posts-component.html',
-  styleUrl: './blog-posts-component.less',
+  templateUrl: './blog-posts.component.html',
+  styleUrl: './blog-posts.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlogPostsComponent {

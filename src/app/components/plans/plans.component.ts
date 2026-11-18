@@ -15,8 +15,8 @@ interface Plan {
 @Component({
   selector: 'app-plans',
   imports: [RouterLink],
-  templateUrl: './plans-component.html',
-  styleUrl: './plans-component.less',
+  templateUrl: './plans.component.html',
+  styleUrl: './plans.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlansComponent {

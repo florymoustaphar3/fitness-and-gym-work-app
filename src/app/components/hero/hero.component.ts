@@ -4,8 +4,8 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-hero',
   imports: [RouterLink],
-  templateUrl: './hero-component.html',
-  styleUrl: './hero-component.less',
+  templateUrl: './hero.component.html',
+  styleUrl: './hero.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroComponent {}
