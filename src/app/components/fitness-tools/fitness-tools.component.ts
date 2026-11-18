@@ -20,8 +20,8 @@ interface FitnessTool {
 @Component({
   selector: 'app-fitness-tools',
   imports: [RouterLink],
-  templateUrl: './fitness-tools-component.html',
-  styleUrl: './fitness-tools-component.less',
+  templateUrl: './fitness-tools.component.html',
+  styleUrl: './fitness-tools.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FitnessToolsComponent {

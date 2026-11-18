@@ -21,8 +21,8 @@ interface SocialLink {
 @Component({
   selector: 'app-footer',
   imports: [RouterLink],
-  templateUrl: './footer-component.html',
-  styleUrl: './footer-component.less',
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {

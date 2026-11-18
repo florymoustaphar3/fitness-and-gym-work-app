@@ -13,8 +13,8 @@ interface NavItem extends NavLink {
 @Component({
   selector: 'app-header',
   imports: [RouterLink, RouterLinkActive],
-  templateUrl: './header-component.html',
-  styleUrl: './header-component.less',
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'closeIfOutside($event)',
