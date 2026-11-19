@@ -1,0 +1,24 @@
+<section class="recent" aria-labelledby="recent-title">
+  <div class="recent-head">
+    <h2 id="recent-title">Recent Workouts</h2>
+    <button type="button">View History</button>
+  </div>
+  <ul>
+    @for (workout of workouts; track workout.name) {
+      <li>
+        <img [src]="workout.image" alt="" />
+        <div>
+          <p class="recent-name">{{ workout.name }}</p>
+          <p class="recent-detail">{{ workout.detail }}</p>
+        </div>
+        <p class="recent-when">{{ workout.when }}</p>
+        <p class="recent-status">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="m9 16.2-3.5-3.5L4 14.2 9 19l11-11-1.5-1.5z" />
+          </svg>
+          Completed
+        </p>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,136 @@
+@if (menuOpen()) {
+  <button type="button" class="backdrop" aria-label="Close menu" (click)="closeMenu()"></button>
+}
+
+<aside class="sidebar" [class.sidebar-open]="menuOpen()">
+  <a class="brand" routerLink="/" aria-label="FitMaker home" (click)="closeMenu()">
+    <span class="brand-logo">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Fit<span class="brand-accent">Maker</span></span>
+    </span>
+    <span class="brand-tagline">Transform Your Body</span>
+  </a>
+
+  <p class="nav-label">Workspace</p>
+  <nav class="nav" aria-label="Workspace">
+    <ul>
+      @for (item of primaryNav; track item.label) {
+        <li>
+          <button
+            type="button"
+            class="nav-link"
+            [class.nav-link-active]="item.active"
+            [attr.aria-current]="item.active ? 'page' : null"
+          >
+            <span class="nav-icon" aria-hidden="true">
+              @switch (item.icon) {
+                @case ('overview') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>
+                }
+                @case ('workouts') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 7A2.5 2.5 0 0 0 4 9.5v5A2.5 2.5 0 0 0 6.5 17H8v2h2v-2h4v2h2v-2h1.5a2.5 2.5 0 0 0 2.5-2.5v-5A2.5 2.5 0 0 0 17.5 7H16V5h-2v2h-4V5H8v2zm0 2h11a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-5a.5.5 0 0 1 .5-.5z"/></svg>
+                }
+                @case ('schedule') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm12 8H5v10h14zM5 6v2h14V6z"/></svg>
+                }
+                @case ('progress') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 19h16v2H4zm2-3h2v-4H6zm4 0h2V8h-2zm4 0h2V5h-2z"/></svg>
+                }
+              }
+            </span>
+            {{ item.label }}
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <nav class="nav nav-secondary" aria-label="More">
+    <ul>
+      @for (item of secondaryNav; track item.label) {
+        <li>
+          <button type="button" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">
+              @switch (item.icon) {
+                @case ('nutrition') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1 3 4 4.2 4 8a4 4 0 0 1-8 0c0-3.8 3-5 4-8zm-1 9.2V21h2v-8.8A6 6 0 0 0 14 11a6 6 0 0 0-3 1.2z"/></svg>
+                }
+                @case ('messages') {
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                }
+              }
+            </span>
+            {{ item.label }}
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <section class="membership" aria-label="Your membership">
+    <p class="membership-label">Your Membership</p>
+    <p class="membership-plan">Pro Plan</p>
+    <p class="membership-renewal">Next Renewal: Dec 01</p>
+    <a class="membership-manage" routerLink="/" fragment="plans">Manage Plan</a>
+  </section>
+
+  <nav class="nav nav-account" aria-label="Account">
+    <ul>
+      <li>
+        <button type="button" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.1 12.9a7 7 0 0 0 .1-1.9 7 7 0 0 0-.1-1.9l2-1.6-2-3.4-2.4 1a7 7 0 0 0-3.2-1.9L13 1h-4l-.5 2.2A7 7 0 0 0 5.3 5L2.9 4 1 7.4l2 1.6a7 7 0 0 0 0 3.8l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 3.2 1.9L9 23h4l.5-2.2a7 7 0 0 0 3.2-1.9l2.4 1 2-3.4zM11 15.5A3.5 3.5 0 1 1 14.5 12 3.5 3.5 0 0 1 11 15.5z"/></svg>
+          </span>
+          Settings
+        </button>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/" (click)="closeMenu()">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm9.4 8-4.3-4.3 1.4-1.4L23 12l-6.5 6.7-1.4-1.4 4.3-4.3H9v-2z"/></svg>
+          </span>
+          Log Out
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<div class="workspace">
+  <header class="topbar">
+    <button
+      type="button"
+      class="menu-btn"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
+    <h1 class="topbar-title">My Dashboard</h1>
+    <form class="search" role="search" (submit)="$event.preventDefault()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <label class="sr-only" for="dashboard-search">Search workouts and programs</label>
+      <input id="dashboard-search" type="search" placeholder="Search Workouts, Programs..." />
+    </form>
+    <button type="button" class="icon-btn" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V4a2 2 0 0 0-4 0v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/>
+      </svg>
+      <span class="notify-dot" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="user-chip">
+      <img src="/images/hero-athlete.jpg" alt="" />
+      <span>Alex Morgan</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </header>
+  <div class="workspace-body">
+    <ng-content />
+  </div>
+</div>
