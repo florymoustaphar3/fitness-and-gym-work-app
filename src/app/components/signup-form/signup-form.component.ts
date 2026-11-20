@@ -5,6 +5,7 @@ import { SessionService } from '../../core/auth/session.service';
 
 @Component({
   selector: 'app-signup-form',
+  standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './signup-form.component.html',
   styleUrl: './signup-form.component.less',
@@ -18,6 +19,7 @@ export class SignupFormComponent {
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly error = signal<string | null>(null);
+  protected readonly loginLink = '/login';
 
   protected submit(): void {
     const message = this.session.signUp(this.name(), this.email(), this.password());
@@ -25,5 +27,9 @@ export class SignupFormComponent {
     if (!message) {
       void this.router.navigateByUrl('/dashboard');
     }
+  }
+
+  protected continueWithGoogle(): void {
+    this.error.set('Google sign-in is not available yet. Use your email.');
   }
 }

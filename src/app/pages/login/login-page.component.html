@@ -1,3 +1,13 @@
 <section class="auth-page">
-  <app-login-form [returnUrl]="returnUrl" />
+  <div class="auth-visual">
+    <img class="auth-photo" src="/images/hero-athlete.jpg" alt="Athlete lifting a barbell" />
+    <img class="auth-photo auth-photo-side" src="/images/service-gym.jpg" alt="" />
+    <div class="auth-visual-copy">
+      <p class="auth-kicker">FitMaker</p>
+      <h2>Build strength. Break limits.</h2>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <app-login-form [returnUrl]="returnUrl"></app-login-form>
+  </div>
 </section>

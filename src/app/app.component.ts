@@ -23,5 +23,8 @@ export class AppComponent {
     { initialValue: this.router.url },
   );
 
-  protected readonly showSiteChrome = computed(() => !this.url().startsWith('/dashboard'));
+  protected readonly showSiteChrome = computed(() => {
+    const path = this.url().split(/[?#]/)[0];
+    return path !== '/login' && path !== '/signup' && !path.startsWith('/dashboard');
+  });
 }

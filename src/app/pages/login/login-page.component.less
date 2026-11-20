@@ -1,22 +1,6 @@
 @import '../../../styles/main.less';
+@import '../../../styles/auth-page.less';
 
 :host {
   display: block;
-}
-
-.auth-page {
-  .page-container();
-  display: grid;
-  min-height: calc(100vh - 180px);
-  padding-top: 48px;
-  padding-bottom: 48px;
-  place-items: center;
-}
-
-app-login-form {
-  width: min(100%, 440px);
-  padding: 28px 24px;
-  border: 1px solid fade(@color-primary, 24%);
-  border-radius: 16px;
-  background: fade(@color-black, 45%);
 }
