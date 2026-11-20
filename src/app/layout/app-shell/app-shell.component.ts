@@ -49,7 +49,7 @@ export class AppShellComponent {
   protected readonly secondaryNav: ShellLink[] = [
     { label: 'Nutrition', icon: 'nutrition' },
     { label: 'Messages', icon: 'messages' },
-    { label: 'Leaderboard', icon: 'leaderboard' },
+    { label: 'Leaderboard', icon: 'leaderboard', path: '/leaderboard' },
   ];
 
   protected isCurrent(path: string): boolean {

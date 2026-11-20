@@ -1,18 +1,98 @@
 @if (workout(); as item) {
-  <article class="detail">
-    <a class="back" routerLink="/workouts">Back to filters</a>
+  <header class="heading">
+    <div>
+      <h2>Workout detail</h2>
+      <p>Your plan. Your pace. Your progress.</p>
+    </div>
+    <p class="crumb">FitMaker / Workout detail</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">{{ item.category }} / {{ item.level }}</p>
+      <h3>{{ item.title }}</h3>
+      <p class="summary">{{ item.description }}</p>
+      <div class="hero-actions">
+        <button type="button" class="start">Start workout</button>
+        <button
+          type="button"
+          class="save"
+          [class.save-on]="saved()"
+          [attr.aria-pressed]="saved()"
+          (click)="toggleSaved()"
+        >
+          @if (saved()) {
+            <span aria-hidden="true">✓</span> Saved to my workouts
+          } @else {
+            Save to my workouts
+          }
+        </button>
+      </div>
+    </div>
     <img [src]="item.image" [alt]="item.title" />
-    <p class="tag">{{ item.category }} · {{ item.level }}</p>
-    <h2>{{ item.title }}</h2>
-    <p class="meta">{{ item.minutes }} min · {{ item.exerciseCount }} exercises · {{ equipmentLabel() }}</p>
-    <p>{{ item.description }}</p>
-    <h3>Exercises</h3>
-    <ol>
-      @for (exercise of exercises(); track $index) {
-        <li>{{ exercise }}</li>
-      }
-    </ol>
-  </article>
+  </section>
+
+  <section class="stats" aria-label="Workout summary">
+    <div class="stat">
+      <span>Duration</span>
+      <strong>{{ item.minutes }} min</strong>
+    </div>
+    <div class="stat">
+      <span>Exercises</span>
+      <strong>{{ item.exerciseCount }} movements</strong>
+    </div>
+    <div class="stat">
+      <span>Est. calories</span>
+      <strong>{{ calories() }}</strong>
+    </div>
+    <div class="stat">
+      <span>Focus</span>
+      <strong>{{ item.focus }}</strong>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Your exercise lineup</h3>
+        <p>{{ item.restLabel }}</p>
+      </div>
+      <ol class="lineup">
+        @for (exercise of numberedLineup(); track exercise.number) {
+          <li>
+            <span class="num">{{ exercise.number }}</span>
+            <span class="name">{{ exercise.name }}</span>
+            <span class="muscle">{{ exercise.muscle }}</span>
+            <span class="sets">{{ exercise.sets }} × {{ exercise.reps }}</span>
+            <span class="more" aria-hidden="true">›</span>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>Led by {{ item.coach.name }}</h3>
+        <div class="coach">
+          <img [src]="item.coach.image" [alt]="item.coach.name" />
+          <div>
+            <p class="role">Certified personal trainer</p>
+            <p class="muted">{{ item.coach.specialty }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Before you begin</h3>
+        <ul class="checks">
+          @for (line of checklist(); track line) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+        <p class="caution">{{ caution() }}</p>
+      </section>
+    </aside>
+  </div>
 } @else {
-  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to filters</a></p>
+  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to workout cards</a></p>
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   Difficulty,
   Equipment,
@@ -17,7 +18,8 @@ interface FilterChip {
 
 @Component({
   selector: 'app-workout-filters',
-  imports: [WorkoutResultComponent],
+  standalone: true,
+  imports: [RouterLink, WorkoutResultComponent],
   templateUrl: './workout-filters.component.html',
   styleUrl: './workout-filters.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,7 +30,7 @@ export class WorkoutFiltersComponent {
   protected readonly trainingTypes: TrainingType[] = ['Strength', 'Cardio', 'Mobility'];
   protected readonly difficulties: Difficulty[] = ['Beginner', 'Intermediate', 'Advanced'];
   protected readonly equipmentOptions: Equipment[] = ['Dumbbells', 'Barbell', 'Resistance bands', 'No equipment'];
-  protected readonly goals: Array<WorkoutGoal | 'Any goal'> = [
+  protected readonly goals: (WorkoutGoal | 'Any goal')[] = [
     'Any goal',
     'Build muscle',
     'Lose fat',
