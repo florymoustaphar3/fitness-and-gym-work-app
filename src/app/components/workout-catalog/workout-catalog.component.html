@@ -59,7 +59,7 @@
   } @else {
     <div class="cards">
       @for (workout of visible(); track trackWorkout($index, workout)) {
-        <app-workout-card [workout]="workout" (toggleSaved)="toggleSaved($event)" />
+        <app-workout-card [workout]="workout" [saved]="isSaved(workout.id)" (toggleSaved)="toggleSaved($event)" />
       }
     </div>
   }

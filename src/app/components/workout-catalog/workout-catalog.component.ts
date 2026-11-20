@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { Workout, WorkoutCategory, WorkoutLibraryService } from '../../core/workouts/workout-library.service';
+import { TrainingType, Workout, WorkoutLibraryService } from '../../core/workouts/workout-library.service';
 import { WorkoutCardComponent } from '../workout-card/workout-card.component';
 
-type WorkoutChip = 'all' | WorkoutCategory | 'saved';
+type WorkoutChip = 'all' | TrainingType | 'saved';
 type WorkoutSort = 'recommended' | 'shortest' | 'longest';
 
 @Component({
@@ -46,9 +46,9 @@ export class WorkoutCatalogComponent {
     const query = this.query().trim().toLowerCase();
     const chip = this.chip();
     const level = this.level();
-    let list = this.library.workouts().filter((workout) => {
+    let list = this.library.workouts.filter((workout) => {
       if (chip === 'saved') {
-        return workout.saved;
+        return this.library.isSaved(workout.id);
       }
       if (chip !== 'all' && workout.category !== chip) {
         return false;
@@ -59,7 +59,7 @@ export class WorkoutCatalogComponent {
       if (!query) {
         return true;
       }
-      const haystack = `${workout.title} ${workout.category} ${workout.coach} ${workout.level}`.toLowerCase();
+      const haystack = `${workout.title} ${workout.category} ${workout.coach.name} ${workout.level}`.toLowerCase();
       return haystack.includes(query);
     });
     if (this.sort() === 'shortest') {
@@ -115,6 +115,10 @@ export class WorkoutCatalogComponent {
 
   protected goTo(page: number): void {
     this.page.set(Math.min(Math.max(page, 1), this.pageCount()));
+  }
+
+  protected isSaved(id: string): boolean {
+    return this.library.isSaved(id);
   }
 
   protected toggleSaved(id: string): void {

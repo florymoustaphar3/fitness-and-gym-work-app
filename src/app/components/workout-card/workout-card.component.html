@@ -6,11 +6,11 @@
   <div class="body">
     <h3>{{ workout().title }}</h3>
     <p class="meta">{{ workout().minutes }} min · {{ workout().level }} · {{ workout().exerciseCount }} exercises</p>
-    <p class="coach">Coached by {{ workout().coach }}</p>
+    <p class="coach">Coached by {{ workout().coach.name }}</p>
     <div class="actions">
       <a class="view" [routerLink]="['/workouts', workout().id]">View workout</a>
-      <button type="button" class="save" [class.save-on]="workout().saved" (click)="toggleSaved.emit(workout().id)">
-        @if (workout().saved) {
+      <button type="button" class="save" [class.save-on]="saved()" (click)="toggleSaved.emit(workout().id)">
+        @if (saved()) {
           <span aria-hidden="true">✓</span> Saved
         } @else {
           Save +

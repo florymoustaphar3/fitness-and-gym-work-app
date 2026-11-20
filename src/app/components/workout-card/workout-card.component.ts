@@ -11,5 +11,6 @@ import { Workout } from '../../core/workouts/workout-library.service';
 })
 export class WorkoutCardComponent {
   readonly workout = input.required<Workout>();
+  readonly saved = input(false);
   readonly toggleSaved = output<string>();
 }

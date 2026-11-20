@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -20,10 +20,34 @@ export class WorkoutDetailComponent {
   });
 
   protected readonly workout = computed(() => this.library.workoutById(this.id()));
-  protected readonly exercises = computed(() => {
+  protected readonly saved = computed(() => {
     const workout = this.workout();
-    return workout ? this.library.exercisesFor(workout) : [];
+    return workout ? this.library.isSaved(workout.id) : false;
   });
+  protected readonly calories = computed(() => {
+    const workout = this.workout();
+    return workout ? this.library.calorieRange(workout) : '';
+  });
+  protected readonly checklist = computed(() => {
+    const workout = this.workout();
+    return workout ? this.library.checklistFor(workout) : [];
+  });
+  protected readonly caution = computed(() => {
+    const weighted = this.workout()?.equipment.some((item) => item === 'Dumbbells' || item === 'Barbell');
+    return weighted
+      ? 'Choose a weight you can control through every rep. Stop if you feel sharp pain.'
+      : 'Move at a pace you can control. Stop if you feel sharp pain.';
+  });
+  protected readonly numberedLineup = computed(() =>
+    (this.workout()?.lineup ?? []).map((exercise, index) => ({
+      ...exercise,
+      number: String(index + 1).padStart(2, '0'),
+    })),
+  );
+
+  constructor() {
+    afterNextRender(() => this.library.restoreSaved());
+  }
 
   protected toggleSaved(): void {
     const workout = this.workout();
