@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 interface QuickAction {
   label: string;
@@ -9,13 +9,13 @@ interface QuickAction {
 
 @Component({
   selector: 'app-quick-actions',
-  standalone: true,
-  imports: [RouterLink],
   templateUrl: './quick-actions.component.html',
   styleUrl: './quick-actions.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuickActionsComponent {
+  private readonly router = inject(Router);
+
   protected readonly actions: QuickAction[] = [
     { label: 'Start workout', fragment: 'today-workout' },
     { label: 'Log meal', fragment: 'daily-nutrition' },
@@ -23,11 +23,15 @@ export class QuickActionsComponent {
     { label: 'View progress', path: '/progress' },
   ];
 
-  protected route(action: QuickAction): string | null {
-    return action.path ?? null;
+  protected href(action: QuickAction): string {
+    return action.path ?? `#${action.fragment ?? ''}`;
   }
 
-  protected hash(action: QuickAction): string | null {
-    return action.path ? null : `#${action.fragment ?? ''}`;
+  protected open(action: QuickAction, event: MouseEvent): void {
+    if (!action.path || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    void this.router.navigateByUrl(action.path);
   }
 }

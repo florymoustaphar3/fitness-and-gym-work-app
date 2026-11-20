@@ -74,12 +74,18 @@
   <nav class="nav nav-account" aria-label="Account">
     <ul>
       <li>
-        <button type="button" class="nav-link">
+        <a
+          class="nav-link"
+          routerLink="/profile"
+          [class.nav-link-active]="isCurrent('/profile')"
+          [attr.aria-current]="isCurrent('/profile') ? 'page' : null"
+          (click)="closeMenu()"
+        >
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.1 12.9a7 7 0 0 0 .1-1.9 7 7 0 0 0-.1-1.9l2-1.6-2-3.4-2.4 1a7 7 0 0 0-3.2-1.9L13 1h-4l-.5 2.2A7 7 0 0 0 5.3 5L2.9 4 1 7.4l2 1.6a7 7 0 0 0 0 3.8l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 3.2 1.9L9 23h4l.5-2.2a7 7 0 0 0 3.2-1.9l2.4 1 2-3.4zM11 15.5A3.5 3.5 0 1 1 14.5 12 3.5 3.5 0 0 1 11 15.5z"/></svg>
           </span>
           Settings
-        </button>
+        </a>
       </li>
       <li>
         <button type="button" class="nav-link" (click)="logOut()">
@@ -119,13 +125,13 @@
       </svg>
       <span class="notify-dot" aria-hidden="true"></span>
     </button>
-    <button type="button" class="user-chip">
+    <a class="user-chip" routerLink="/profile">
       <img src="/images/hero-athlete.jpg" alt="" />
       <span>{{ currentUser()?.name || 'Member' }}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
-    </button>
+    </a>
   </header>
   <div class="workspace-body">
     <ng-content />

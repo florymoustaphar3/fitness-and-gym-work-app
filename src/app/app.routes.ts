@@ -6,6 +6,7 @@ import { HomePageComponent } from './pages/home/home-page.component';
 import { LeaderboardPageComponent } from './pages/leaderboard/leaderboard-page.component';
 import { LoginPageComponent } from './pages/login/login-page.component';
 import { NutritionPageComponent } from './pages/nutrition/nutrition-page.component';
+import { ProfilePageComponent } from './pages/profile/profile-page.component';
 import { ProgressPageComponent } from './pages/progress/progress-page.component';
 import { SignupPageComponent } from './pages/signup/signup-page.component';
 import { WorkoutFiltersPageComponent } from './pages/workout-filters/workout-filters-page.component';
@@ -24,5 +25,6 @@ export const routes: Routes = [
   { path: 'nutrition', component: NutritionPageComponent, canActivate: [authGuard] },
   { path: 'schedule', component: ClassSchedulePageComponent, canActivate: [authGuard] },
   { path: 'progress', component: ProgressPageComponent, canActivate: [authGuard] },
+  { path: 'profile', component: ProfilePageComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];
