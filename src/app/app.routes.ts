@@ -4,6 +4,7 @@ import { DashboardPageComponent } from './pages/dashboard/dashboard-page.compone
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LeaderboardPageComponent } from './pages/leaderboard/leaderboard-page.component';
 import { LoginPageComponent } from './pages/login/login-page.component';
+import { NutritionPageComponent } from './pages/nutrition/nutrition-page.component';
 import { SignupPageComponent } from './pages/signup/signup-page.component';
 import { WorkoutFiltersPageComponent } from './pages/workout-filters/workout-filters-page.component';
 import { WorkoutPageComponent } from './pages/workout/workout-page.component';
@@ -18,5 +19,6 @@ export const routes: Routes = [
   { path: 'workouts/filters', component: WorkoutFiltersPageComponent, canActivate: [authGuard] },
   { path: 'workouts/:id', component: WorkoutPageComponent, canActivate: [authGuard] },
   { path: 'leaderboard', component: LeaderboardPageComponent, canActivate: [authGuard] },
+  { path: 'nutrition', component: NutritionPageComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];
