@@ -33,6 +33,7 @@ export class AppComponent {
       !path.startsWith('/leaderboard') &&
       !path.startsWith('/nutrition') &&
       !path.startsWith('/schedule') &&
+      !path.startsWith('/classes') &&
       !path.startsWith('/progress') &&
       !path.startsWith('/profile') &&
       !path.startsWith('/onboarding')

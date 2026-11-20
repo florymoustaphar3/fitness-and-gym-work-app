@@ -19,7 +19,7 @@ export class QuickActionsComponent {
   protected readonly actions: QuickAction[] = [
     { label: 'Start workout', fragment: 'today-workout' },
     { label: 'Log meal', fragment: 'daily-nutrition' },
-    { label: 'Book class', fragment: 'your-schedule' },
+    { label: 'Book class', path: '/schedule' },
     { label: 'View progress', path: '/progress' },
   ];
 

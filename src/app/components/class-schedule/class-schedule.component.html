@@ -54,9 +54,9 @@
             type="button"
             class="book"
             [class.booked]="isBooked(session.id)"
-            (click)="toggleBooking(session)"
+            (click)="openBooking(session.id)"
           >
-            {{ isBooked(session.id) ? 'Booked' : 'Book class' }}
+            {{ isBooked(session.id) ? 'Manage booking' : 'Book class' }}
           </button>
           <a [routerLink]="['/workouts', session.workoutId]">View workout</a>
         </div>
