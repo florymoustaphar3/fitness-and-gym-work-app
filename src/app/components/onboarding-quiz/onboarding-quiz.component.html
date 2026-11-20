@@ -1,0 +1,133 @@
+<section class="quiz" aria-labelledby="quiz-title">
+  <header class="head">
+    @if (step() < resultStep) {
+      <p class="kicker">Step {{ step() + 1 }} of {{ resultStep }}</p>
+    } @else {
+      <p class="kicker">Ready to train</p>
+    }
+    <h2 id="quiz-title">{{ title() }}</h2>
+    <div class="bar" aria-hidden="true">
+      <span [style.width.%]="progress()"></span>
+    </div>
+  </header>
+
+  @switch (step()) {
+    @case (0) {
+      <div class="options">
+        @for (option of goals; track option.value) {
+          <button
+            type="button"
+            class="option"
+            [class.on]="goal() === option.value"
+            [attr.aria-pressed]="goal() === option.value"
+            (click)="goal.set(option.value)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+    }
+    @case (1) {
+      <div class="options">
+        @for (option of levels; track option.value) {
+          <button
+            type="button"
+            class="option"
+            [class.on]="level() === option.value"
+            [attr.aria-pressed]="level() === option.value"
+            (click)="level.set(option.value)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+    }
+    @case (2) {
+      <div class="options">
+        @for (option of dayOptions; track option.value) {
+          <button
+            type="button"
+            class="option"
+            [class.on]="days() === option.value"
+            [attr.aria-pressed]="days() === option.value"
+            (click)="days.set(option.value)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+    }
+    @case (3) {
+      <p class="helper">Pick everything you can use. Choose at least one.</p>
+      <div class="options">
+        @for (option of equipmentOptions; track option.value) {
+          <button
+            type="button"
+            class="option"
+            [class.on]="isEquipmentOn(option.value)"
+            [attr.aria-pressed]="isEquipmentOn(option.value)"
+            (click)="toggleEquipment(option.value)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+    }
+    @case (4) {
+      <div class="options">
+        @for (option of minuteOptions; track option.value) {
+          <button
+            type="button"
+            class="option"
+            [class.on]="minutes() === option.value"
+            [attr.aria-pressed]="minutes() === option.value"
+            (click)="minutes.set(option.value)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-hint">{{ option.hint }}</span>
+          </button>
+        }
+      </div>
+    }
+    @case (5) {
+      @if (answers(); as plan) {
+        <p class="summary">
+          {{ plan.days }} days a week · {{ plan.minutes }} min · {{ plan.level }} · {{ plan.goal }}
+        </p>
+        <p class="helper">Starting picks matched to your equipment and level.</p>
+        <div class="picks">
+          @for (pick of recommended(); track pick.workout.id) {
+            <article class="pick">
+              <img [src]="pick.workout.image" [alt]="pick.workout.title" />
+              <div class="pick-copy">
+                <p class="tag">{{ pick.workout.category }} · {{ pick.workout.level }}</p>
+                <h3>{{ pick.workout.title }}</h3>
+                <p class="muted">{{ pick.workout.minutes }} min · {{ pick.meta }}</p>
+              </div>
+              <a class="pick-link" [href]="pick.link" (click)="open($event, pick.link)">View workout</a>
+            </article>
+          }
+        </div>
+      }
+    }
+  }
+
+  <footer class="nav">
+    @if (step() < resultStep) {
+      <button type="button" class="ghost" [disabled]="step() === 0" (click)="back()">Back</button>
+      <div class="nav-right">
+        <button type="button" class="ghost" (click)="skip()">Skip for now</button>
+        <button type="button" class="primary" [disabled]="!canContinue()" (click)="next()">
+          {{ step() === resultStep - 1 ? 'See my plan' : 'Continue' }}
+        </button>
+      </div>
+    } @else {
+      <button type="button" class="ghost" (click)="retake()">Retake quiz</button>
+      <button type="button" class="primary" (click)="finish()">Go to dashboard</button>
+    }
+  </footer>
+</section>

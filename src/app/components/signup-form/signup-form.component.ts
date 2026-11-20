@@ -25,7 +25,7 @@ export class SignupFormComponent {
     const message = this.session.signUp(this.name(), this.email(), this.password());
     this.error.set(message);
     if (!message) {
-      void this.router.navigateByUrl('/dashboard');
+      void this.router.navigateByUrl('/onboarding');
     }
   }
 
