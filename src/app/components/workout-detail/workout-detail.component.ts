@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { RestTimerComponent } from '../rest-timer/rest-timer.component';
 import { WorkoutLibraryService } from '../../core/workouts/workout-library.service';
 
 @Component({
   selector: 'app-workout-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, RestTimerComponent],
   templateUrl: './workout-detail.component.html',
   styleUrl: './workout-detail.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +39,7 @@ export class WorkoutDetailComponent {
       ? 'Choose a weight you can control through every rep. Stop if you feel sharp pain.'
       : 'Move at a pace you can control. Stop if you feel sharp pain.';
   });
+  protected readonly sessionOn = signal(false);
   protected readonly numberedLineup = computed(() =>
     (this.workout()?.lineup ?? []).map((exercise, index) => ({
       ...exercise,
@@ -47,6 +49,10 @@ export class WorkoutDetailComponent {
 
   constructor() {
     afterNextRender(() => this.library.restoreSaved());
+  }
+
+  protected startSession(): void {
+    this.sessionOn.set(true);
   }
 
   protected toggleSaved(): void {
