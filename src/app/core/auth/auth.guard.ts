@@ -6,7 +6,9 @@ import { SessionService } from './session.service';
 export const authGuard: CanActivateFn = () => {
   const platformId = inject(PLATFORM_ID);
   const router = inject(Router);
-  const login = router.createUrlTree(['/login'], { queryParams: { returnUrl: '/dashboard' } });
+  const attempted = router.url;
+  const returnUrl = attempted.startsWith('/') && !attempted.startsWith('//') ? attempted : '/dashboard';
+  const login = router.createUrlTree(['/login'], { queryParams: { returnUrl } });
 
   if (!isPlatformBrowser(platformId)) {
     return login;

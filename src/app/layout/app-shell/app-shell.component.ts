@@ -1,16 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
 import { SessionService } from '../../core/auth/session.service';
 
 interface ShellLink {
   label: string;
-  icon: 'overview' | 'workouts' | 'schedule' | 'progress' | 'nutrition' | 'messages';
-  active?: boolean;
+  icon: 'overview' | 'workouts' | 'schedule' | 'progress' | 'nutrition' | 'messages' | 'leaderboard';
+  path?: string;
 }
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,12 +25,23 @@ export class AppShellComponent {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
 
+  readonly title = input('My Dashboard');
+
   protected readonly menuOpen = signal(false);
   protected readonly currentUser = this.session.currentUser;
 
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
   protected readonly primaryNav: ShellLink[] = [
-    { label: 'Overview', icon: 'overview', active: true },
-    { label: 'My Workouts', icon: 'workouts' },
+    { label: 'Overview', icon: 'overview', path: '/dashboard' },
+    { label: 'My Workouts', icon: 'workouts', path: '/workouts' },
     { label: 'Schedule', icon: 'schedule' },
     { label: 'My Progress', icon: 'progress' },
   ];
@@ -35,7 +49,13 @@ export class AppShellComponent {
   protected readonly secondaryNav: ShellLink[] = [
     { label: 'Nutrition', icon: 'nutrition' },
     { label: 'Messages', icon: 'messages' },
+    { label: 'Leaderboard', icon: 'leaderboard' },
   ];
+
+  protected isCurrent(path: string): boolean {
+    const current = this.url().split(/[?#]/)[0];
+    return current === path || current.startsWith(`${path}/`);
+  }
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);

@@ -16,30 +16,23 @@
     <ul>
       @for (item of primaryNav; track item.label) {
         <li>
-          <button
-            type="button"
-            class="nav-link"
-            [class.nav-link-active]="item.active"
-            [attr.aria-current]="item.active ? 'page' : null"
-          >
-            <span class="nav-icon" aria-hidden="true">
-              @switch (item.icon) {
-                @case ('overview') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>
-                }
-                @case ('workouts') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 7A2.5 2.5 0 0 0 4 9.5v5A2.5 2.5 0 0 0 6.5 17H8v2h2v-2h4v2h2v-2h1.5a2.5 2.5 0 0 0 2.5-2.5v-5A2.5 2.5 0 0 0 17.5 7H16V5h-2v2h-4V5H8v2zm0 2h11a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-5a.5.5 0 0 1 .5-.5z"/></svg>
-                }
-                @case ('schedule') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm12 8H5v10h14zM5 6v2h14V6z"/></svg>
-                }
-                @case ('progress') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 19h16v2H4zm2-3h2v-4H6zm4 0h2V8h-2zm4 0h2V5h-2z"/></svg>
-                }
-              }
-            </span>
-            {{ item.label }}
-          </button>
+          @if (item.path) {
+            <a
+              class="nav-link"
+              [routerLink]="item.path"
+              [class.nav-link-active]="isCurrent(item.path)"
+              [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+              (click)="closeMenu()"
+            >
+              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
+              {{ item.label }}
+            </a>
+          } @else {
+            <button type="button" class="nav-link">
+              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
+              {{ item.label }}
+            </button>
+          }
         </li>
       }
     </ul>
@@ -50,16 +43,7 @@
       @for (item of secondaryNav; track item.label) {
         <li>
           <button type="button" class="nav-link">
-            <span class="nav-icon" aria-hidden="true">
-              @switch (item.icon) {
-                @case ('nutrition') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1 3 4 4.2 4 8a4 4 0 0 1-8 0c0-3.8 3-5 4-8zm-1 9.2V21h2v-8.8A6 6 0 0 0 14 11a6 6 0 0 0-3 1.2z"/></svg>
-                }
-                @case ('messages') {
-                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
-                }
-              }
-            </span>
+            <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
             {{ item.label }}
           </button>
         </li>
@@ -107,7 +91,7 @@
     >
       <span class="menu-bars" aria-hidden="true"></span>
     </button>
-    <h1 class="topbar-title">My Dashboard</h1>
+    <h1 class="topbar-title">{{ title() }}</h1>
     <form class="search" role="search" (submit)="$event.preventDefault()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
@@ -134,3 +118,31 @@
     <ng-content />
   </div>
 </div>
+
+<ng-template #navIcon let-icon="icon">
+  <span class="nav-icon" aria-hidden="true">
+    @switch (icon) {
+      @case ('overview') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>
+      }
+      @case ('workouts') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 7A2.5 2.5 0 0 0 4 9.5v5A2.5 2.5 0 0 0 6.5 17H8v2h2v-2h4v2h2v-2h1.5a2.5 2.5 0 0 0 2.5-2.5v-5A2.5 2.5 0 0 0 17.5 7H16V5h-2v2h-4V5H8v2zm0 2h11a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-5a.5.5 0 0 1 .5-.5z"/></svg>
+      }
+      @case ('schedule') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm12 8H5v10h14zM5 6v2h14V6z"/></svg>
+      }
+      @case ('progress') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 19h16v2H4zm2-3h2v-4H6zm4 0h2V8h-2zm4 0h2V5h-2z"/></svg>
+      }
+      @case ('nutrition') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1 3 4 4.2 4 8a4 4 0 0 1-8 0c0-3.8 3-5 4-8zm-1 9.2V21h2v-8.8A6 6 0 0 0 14 11a6 6 0 0 0-3 1.2z"/></svg>
+      }
+      @case ('messages') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+      }
+      @case ('leaderboard') {
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 21v-6H3v6zm7 0V3h-4v18zm7 0V9h-4v12z"/></svg>
+      }
+    }
+  </span>
+</ng-template>

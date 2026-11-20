@@ -4,11 +4,15 @@ import { DashboardPageComponent } from './pages/dashboard/dashboard-page.compone
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LoginPageComponent } from './pages/login/login-page.component';
 import { SignupPageComponent } from './pages/signup/signup-page.component';
+import { WorkoutPageComponent } from './pages/workout/workout-page.component';
+import { WorkoutsPageComponent } from './pages/workouts/workouts-page.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
   { path: 'login', component: LoginPageComponent },
   { path: 'signup', component: SignupPageComponent },
   { path: 'dashboard', component: DashboardPageComponent, canActivate: [authGuard] },
+  { path: 'workouts', component: WorkoutsPageComponent, canActivate: [authGuard] },
+  { path: 'workouts/:id', component: WorkoutPageComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];
