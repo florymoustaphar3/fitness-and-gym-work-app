@@ -71,6 +71,45 @@ export class SessionService {
     return null;
   }
 
+  updateProfile(name: string, email: string, currentPassword: string, nextPassword: string): string | null {
+    const current = this.user();
+    if (!current) {
+      return 'Log in to update your profile.';
+    }
+    const trimmedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!trimmedName) {
+      return 'Enter your name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return 'Enter a valid email.';
+    }
+    const accounts = this.readAccounts();
+    const index = accounts.findIndex((account) => account.email === current.email);
+    if (index < 0) {
+      return 'Account not found. Log in again.';
+    }
+    const emailChanged = normalizedEmail !== current.email;
+    const passwordChanged = nextPassword.length > 0;
+    if ((emailChanged || passwordChanged) && accounts[index].password !== currentPassword) {
+      return 'Current password does not match.';
+    }
+    if (passwordChanged && nextPassword.length < 6) {
+      return 'New password must be at least 6 characters.';
+    }
+    if (emailChanged && accounts.some((account) => account.email === normalizedEmail)) {
+      return 'An account with that email already exists.';
+    }
+    accounts[index] = {
+      name: trimmedName,
+      email: normalizedEmail,
+      password: passwordChanged ? nextPassword : accounts[index].password,
+    };
+    this.writeAccounts(accounts);
+    this.persist({ name: trimmedName, email: normalizedEmail });
+    return null;
+  }
+
   logOut(): void {
     this.user.set(null);
     if (!isPlatformBrowser(this.platformId)) {

@@ -1,0 +1,76 @@
+<section class="settings">
+  <header class="heading">
+    <div>
+      <h2>Profile settings</h2>
+      <p>Update the name, email, and training choices saved on this device.</p>
+    </div>
+    <p class="crumb">FitMaker / Settings</p>
+  </header>
+
+  <form (submit)="save(); $event.preventDefault()">
+    <div class="layout">
+      <section class="panel">
+        <h3>Account</h3>
+        <label>
+          Name
+          <input type="text" name="name" autocomplete="name" [value]="name()" (input)="setName($event)" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" [value]="email()" (input)="setEmail($event)" />
+        </label>
+        <label>
+          Current password
+          <input
+            type="password"
+            name="current-password"
+            autocomplete="current-password"
+            placeholder="Needed to change email or password"
+            [value]="currentPassword()"
+            (input)="setCurrentPassword($event)"
+          />
+        </label>
+        <label>
+          New password
+          <input
+            type="password"
+            name="new-password"
+            autocomplete="new-password"
+            placeholder="Leave blank to keep the current one"
+            [value]="nextPassword()"
+            (input)="setNextPassword($event)"
+          />
+        </label>
+      </section>
+
+      <section class="panel">
+        <h3>Training</h3>
+        <p class="label">Goal</p>
+        <div class="choices">
+          @for (option of goals; track option) {
+            <button type="button" [class.on]="goal() === option" (click)="selectGoal(option)">{{ option }}</button>
+          }
+        </div>
+        <p class="label">Weight units</p>
+        <div class="choices">
+          <button type="button" [class.on]="units() === 'kg'" (click)="selectUnits('kg')">Kilograms</button>
+          <button type="button" [class.on]="units() === 'lb'" (click)="selectUnits('lb')">Pounds</button>
+        </div>
+        <button type="button" class="reminder" (click)="toggleReminders()">
+          <span>Workout reminders</span>
+          <span class="switch" [class.on]="reminders()" aria-hidden="true"></span>
+          <span class="sr-only">{{ reminders() ? 'On' : 'Off' }}</span>
+        </button>
+      </section>
+    </div>
+
+    <div class="save-row">
+      <button type="submit" class="save">Save profile</button>
+      @if (message(); as error) {
+        <p class="error" role="alert">{{ error }}</p>
+      } @else if (saved()) {
+        <p class="ok" role="status">Profile saved.</p>
+      }
+    </div>
+  </form>
+</section>

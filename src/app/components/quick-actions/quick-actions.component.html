@@ -3,7 +3,7 @@
   <ul>
     @for (action of actions; track action.label) {
       <li>
-        <a [routerLink]="route(action)" [attr.href]="hash(action)">{{ action.label }}</a>
+        <a [href]="href(action)" (click)="open(action, $event)">{{ action.label }}</a>
       </li>
     }
   </ul>
