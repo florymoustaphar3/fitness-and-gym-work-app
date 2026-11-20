@@ -1,0 +1,35 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.streak {
+  height: 100%;
+  padding: 18px;
+  border: 1px solid #2a2a2a;
+  border-radius: 18px;
+  background: #1b1b1b;
+}
+
+.streak-label,
+.streak-hint {
+  margin: 0;
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.streak-value {
+  margin: 10px 0;
+  font-family: @font-display;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: @color-primary;
+
+  span {
+    color: @color-white;
+    font-size: 16px;
+  }
+}

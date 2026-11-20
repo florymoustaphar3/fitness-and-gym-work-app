@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SessionService } from '../../core/auth/session.service';
 
 type AuthMode = 'signup' | 'login';
 
@@ -18,9 +20,14 @@ interface CommunityFeature {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignUpComponent {
+  private readonly session = inject(SessionService);
+  private readonly router = inject(Router);
+
   protected readonly mode = signal<AuthMode>('signup');
   protected readonly name = signal('');
   protected readonly email = signal('');
+  protected readonly password = signal('');
+  protected readonly error = signal<string | null>(null);
 
   protected readonly features: CommunityFeature[] = [
     {
@@ -48,13 +55,21 @@ export class SignUpComponent {
 
   protected setMode(mode: AuthMode): void {
     this.mode.set(mode);
+    this.error.set(null);
   }
 
   protected submit(): void {
-    // UI-only for now; wire auth later.
+    const message =
+      this.mode() === 'signup'
+        ? this.session.signUp(this.name(), this.email(), this.password())
+        : this.session.logIn(this.email(), this.password());
+    this.error.set(message);
+    if (!message) {
+      void this.router.navigateByUrl('/dashboard');
+    }
   }
 
   protected signUpWithGoogle(): void {
-    // UI-only for now; wire OAuth later.
+    this.error.set('Google sign-in is not available yet. Use your email.');
   }
 }

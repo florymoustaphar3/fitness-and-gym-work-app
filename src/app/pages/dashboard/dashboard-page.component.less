@@ -10,12 +10,20 @@
 }
 
 app-dashboard-greeting,
-app-dashboard-stats {
+app-dashboard-stats,
+.dashboard-focus {
   grid-column: 1 / -1;
 }
 
+.dashboard-focus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
 @media (max-width: 1100px) {
-  .dashboard {
+  .dashboard,
+  .dashboard-focus {
     grid-template-columns: 1fr;
   }
 }

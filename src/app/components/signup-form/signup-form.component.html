@@ -1,0 +1,53 @@
+<form class="auth-form" (ngSubmit)="submit()">
+  <h1 class="auth-title">Create your account</h1>
+  <p class="auth-intro">Sign up and go straight to your dashboard. Your session stays in this browser.</p>
+
+  <label class="auth-field">
+    <span class="visually-hidden">Name</span>
+    <input
+      type="text"
+      name="name"
+      autocomplete="name"
+      placeholder="Name"
+      [ngModel]="name()"
+      (ngModelChange)="name.set($event)"
+      required
+    />
+  </label>
+
+  <label class="auth-field">
+    <span class="visually-hidden">Email</span>
+    <input
+      type="email"
+      name="email"
+      autocomplete="email"
+      placeholder="Email"
+      [ngModel]="email()"
+      (ngModelChange)="email.set($event)"
+      required
+    />
+  </label>
+
+  <label class="auth-field">
+    <span class="visually-hidden">Password</span>
+    <input
+      type="password"
+      name="password"
+      autocomplete="new-password"
+      placeholder="Password (6+ characters)"
+      [ngModel]="password()"
+      (ngModelChange)="password.set($event)"
+      required
+    />
+  </label>
+
+  @if (error(); as message) {
+    <p class="auth-error" role="alert">{{ message }}</p>
+  }
+
+  <button class="auth-submit" type="submit">Sign Up</button>
+  <p class="auth-switch">
+    Already a member?
+    <a routerLink="/login">Log in</a>
+  </p>
+</form>
