@@ -30,7 +30,8 @@ export class AppComponent {
       path !== '/signup' &&
       !path.startsWith('/dashboard') &&
       !path.startsWith('/workouts') &&
-      !path.startsWith('/leaderboard')
+      !path.startsWith('/leaderboard') &&
+      !path.startsWith('/nutrition')
     );
   });
 }

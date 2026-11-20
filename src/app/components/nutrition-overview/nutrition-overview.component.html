@@ -1,0 +1,99 @@
+<section class="nutrition">
+  <header class="heading">
+    <div>
+      <h2>Nutrition</h2>
+      <p>Fuel the work you put in.</p>
+    </div>
+    <p class="crumb">FitMaker / Nutrition</p>
+  </header>
+
+  <div class="days" role="tablist" aria-label="Days this week">
+    @for (entry of days; track entry.id) {
+      <button
+        type="button"
+        role="tab"
+        [class.on]="entry.id === selectedId()"
+        [attr.aria-selected]="entry.id === selectedId()"
+        (click)="selectDay(entry.id)"
+      >
+        {{ entry.short }}
+        <small>{{ entry.date }}</small>
+      </button>
+    }
+  </div>
+
+  <div class="summary">
+    <article class="panel total">
+      <p class="kicker">Calories</p>
+      <p class="big">
+        {{ eatenKcal() | number: '1.0-0' }}
+        <span>/ {{ goalKcal | number: '1.0-0' }} kcal</span>
+      </p>
+      <div class="bar" aria-hidden="true">
+        <span [style.width.%]="eatenPercent()"></span>
+      </div>
+      <p class="muted">{{ leftKcal() | number: '1.0-0' }} kcal left to fuel {{ day().label }}</p>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">Macros</p>
+      <ul class="macros">
+        @for (macro of macros(); track macro.label) {
+          <li>
+            <div class="macro-label">
+              <span>{{ macro.label }}</span>
+              <span>{{ macro.eaten }} / {{ macro.target }} g</span>
+            </div>
+            <div class="bar thin" aria-hidden="true">
+              <span [style.width.%]="macroPercent(macro)"></span>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">Water</p>
+      <p class="big">
+        {{ water() | number: '1.2-2' }}
+        <span>/ {{ waterGoal | number: '1.1-1' }} L</span>
+      </p>
+      <div class="bar" aria-hidden="true">
+        <span [style.width.%]="waterPercent()"></span>
+      </div>
+      <button type="button" class="add" (click)="addWater()" [disabled]="water() >= waterGoal">
+        Add 250 ml
+      </button>
+    </article>
+  </div>
+
+  <section class="panel log">
+    <div class="panel-head">
+      <h3>{{ day().label }}@if (day().id === todayId) { · Today }</h3>
+      <p>{{ day().date }} · {{ meals().length }} meals</p>
+    </div>
+
+    @for (meal of meals(); track meal.name) {
+      <article class="meal">
+        <img [src]="meal.image" [alt]="meal.items[0].name" />
+        <div class="meal-body">
+          <header class="meal-head">
+            <div>
+              <h4>{{ meal.name }}</h4>
+              <p class="muted">{{ meal.time }}</p>
+            </div>
+            <p class="meal-kcal">{{ mealTotal(meal) | number: '1.0-0' }} kcal</p>
+          </header>
+          <ul class="items">
+            @for (item of meal.items; track item.name) {
+              <li>
+                <span>{{ item.name }}</span>
+                <span>{{ item.kcal }} kcal</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </section>
+</section>
