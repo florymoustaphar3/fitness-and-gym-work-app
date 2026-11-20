@@ -13,7 +13,9 @@
       <h3>{{ item.title }}</h3>
       <p class="summary">{{ item.description }}</p>
       <div class="hero-actions">
-        <button type="button" class="start">Start workout</button>
+        <button type="button" class="start" (click)="startSession()">
+          {{ sessionOn() ? 'Workout started' : 'Start workout' }}
+        </button>
         <button
           type="button"
           class="save"
@@ -50,6 +52,10 @@
       <strong>{{ item.focus }}</strong>
     </div>
   </section>
+
+  @if (sessionOn()) {
+    <app-rest-timer [restLabel]="item.restLabel" />
+  }
 
   <div class="grid">
     <section class="panel">
