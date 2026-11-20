@@ -42,10 +42,23 @@
     <ul>
       @for (item of secondaryNav; track item.label) {
         <li>
-          <button type="button" class="nav-link">
-            <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
-            {{ item.label }}
-          </button>
+          @if (item.path) {
+            <a
+              class="nav-link"
+              [routerLink]="item.path"
+              [class.nav-link-active]="isCurrent(item.path)"
+              [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+              (click)="closeMenu()"
+            >
+              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
+              {{ item.label }}
+            </a>
+          } @else {
+            <button type="button" class="nav-link">
+              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
+              {{ item.label }}
+            </button>
+          }
         </li>
       }
     </ul>

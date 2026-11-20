@@ -2,8 +2,10 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
 import { DashboardPageComponent } from './pages/dashboard/dashboard-page.component';
 import { HomePageComponent } from './pages/home/home-page.component';
+import { LeaderboardPageComponent } from './pages/leaderboard/leaderboard-page.component';
 import { LoginPageComponent } from './pages/login/login-page.component';
 import { SignupPageComponent } from './pages/signup/signup-page.component';
+import { WorkoutFiltersPageComponent } from './pages/workout-filters/workout-filters-page.component';
 import { WorkoutPageComponent } from './pages/workout/workout-page.component';
 import { WorkoutsPageComponent } from './pages/workouts/workouts-page.component';
 
@@ -13,6 +15,8 @@ export const routes: Routes = [
   { path: 'signup', component: SignupPageComponent },
   { path: 'dashboard', component: DashboardPageComponent, canActivate: [authGuard] },
   { path: 'workouts', component: WorkoutsPageComponent, canActivate: [authGuard] },
+  { path: 'workouts/filters', component: WorkoutFiltersPageComponent, canActivate: [authGuard] },
   { path: 'workouts/:id', component: WorkoutPageComponent, canActivate: [authGuard] },
+  { path: 'leaderboard', component: LeaderboardPageComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];
