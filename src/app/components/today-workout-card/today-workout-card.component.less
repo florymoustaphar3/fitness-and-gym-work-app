@@ -1,0 +1,152 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.workout {
+  position: relative;
+  min-height: 268px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #9f1016;
+}
+
+.workout-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  padding: 22px 20px 22px 22px;
+}
+
+.workout-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.workout-title {
+  margin: 12px 0 0;
+  max-width: 280px;
+  font-family: @font-display;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.workout-name {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.workout-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      content: '';
+    }
+
+    &:first-child::before {
+      content: none;
+    }
+  }
+}
+
+.workout-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.btn-start,
+.btn-plan {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-start {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: @color-white;
+  color: #c41218;
+  font-size: 14px;
+  font-weight: 700;
+
+  &:hover {
+    background: #ffe8e8;
+  }
+}
+
+.btn-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  color: @color-white;
+  font-size: 14px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.workout-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+}
+
+.workout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #8d0e13 0%, rgba(180, 18, 24, 0.92) 38%, rgba(180, 18, 24, 0.25) 62%, rgba(180, 18, 24, 0) 78%);
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .workout-copy {
+    max-width: none;
+  }
+
+  .workout-photo {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    mask-image: none;
+  }
+
+  .workout::after {
+    background: linear-gradient(180deg, rgba(141, 14, 19, 0) 120px, #8d0e13 200px);
+  }
+}

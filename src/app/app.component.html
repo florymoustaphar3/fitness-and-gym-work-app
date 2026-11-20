@@ -1,5 +1,9 @@
-<app-header></app-header>
+@if (showSiteChrome()) {
+  <app-header></app-header>
+}
 <main>
   <router-outlet />
 </main>
-<app-footer></app-footer>
+@if (showSiteChrome()) {
+  <app-footer></app-footer>
+}

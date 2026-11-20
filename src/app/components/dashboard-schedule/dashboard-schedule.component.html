@@ -1,0 +1,23 @@
+<section class="schedule" aria-labelledby="schedule-title">
+  <div class="schedule-head">
+    <h2 id="schedule-title">Your Schedule</h2>
+    <p>November</p>
+  </div>
+  <ol class="week">
+    @for (day of days; track day.date) {
+      <li [class.week-today]="day.today">
+        <span>{{ day.letter }}</span>
+        <strong>{{ day.date }}</strong>
+      </li>
+    }
+  </ol>
+  <p class="today-label">Today, Thu 19</p>
+  <ul class="sessions">
+    @for (session of sessions; track session.name) {
+      <li>
+        <p class="session-name">{{ session.name }}</p>
+        <p class="session-time">{{ session.time }} · {{ session.duration }}</p>
+      </li>
+    }
+  </ul>
+</section>

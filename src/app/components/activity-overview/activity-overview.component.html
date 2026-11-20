@@ -1,0 +1,35 @@
+<section class="activity" aria-labelledby="activity-title">
+  <div class="activity-head">
+    <h2 id="activity-title">Activity Overview</h2>
+    <p>This Week</p>
+  </div>
+  <p class="activity-total">
+    177 Min
+    <span>18% Vs. Last Week</span>
+  </p>
+  <div
+    class="chart"
+    role="img"
+    aria-label="Minutes this week. Monday 42, Tuesday 60, Wednesday 30, Thursday 45, Friday through Sunday rest."
+  >
+    <div class="chart-scale" aria-hidden="true">
+      <span>90</span>
+      <span>45</span>
+      <span>0</span>
+    </div>
+    <div class="chart-plot">
+      @for (day of days; track day.label) {
+        <div class="chart-col">
+          <div class="chart-track">
+            <div
+              class="chart-bar"
+              [class.chart-bar-today]="day.today"
+              [style.height.%]="height(day.minutes)"
+            ></div>
+          </div>
+          <span>{{ day.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

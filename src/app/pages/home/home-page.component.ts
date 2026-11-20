@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { BlogPostsComponent } from '../../components/blog-posts/blog-posts.component';
 import { FaqComponent } from '../../components/faq/faq.component';
 import { FitnessToolsComponent } from '../../components/fitness-tools/fitness-tools.component';
@@ -26,4 +27,10 @@ import { StatsComponent } from '../../components/stats/stats.component';
   styleUrl: './home-page.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePageComponent {}
+export class HomePageComponent {
+  private readonly title = inject(Title);
+
+  constructor() {
+    this.title.setTitle('FitMaker');
+  }
+}

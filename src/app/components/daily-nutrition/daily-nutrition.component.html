@@ -1,0 +1,29 @@
+<section class="nutrition" aria-labelledby="nutrition-title">
+  <div class="nutrition-head">
+    <h2 id="nutrition-title">Daily Nutrition</h2>
+    <button type="button">View Log</button>
+  </div>
+  <p class="nutrition-total">
+    1,650
+    <span>/ 2,200 Kcal Eaten</span>
+  </p>
+  <ul class="macros">
+    @for (macro of macros; track macro.label) {
+      <li>
+        <div class="macro-label">
+          <span>{{ macro.label }}</span>
+          <span>{{ macro.eaten }} / {{ macro.target }} G</span>
+        </div>
+        <div class="macro-track">
+          <span [style.width.%]="percent(macro)"></span>
+        </div>
+      </li>
+    }
+  </ul>
+  <p class="nutrition-left">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 2s1 3 1 5a3 3 0 0 1-2 2.8C9 8 8 6 8 6s-4 4-4 8a8 8 0 0 0 16 0c0-5-4-8-8-12z" />
+    </svg>
+    550 Kcal Left To Fuel Your Day
+  </p>
+</section>
