@@ -1,0 +1,102 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  background: #1b1b1b;
+}
+
+.photo-link {
+  position: relative;
+  display: block;
+  height: 148px;
+}
+
+img {
+  width: 100%;
+  height: 148px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: @color-white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 14px 16px;
+}
+
+h3 {
+  margin: 0;
+  font-family: @font-display;
+  font-size: 20px;
+}
+
+.meta,
+.coach {
+  margin: 6px 0 0;
+  color: #9b9b9b;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: @color-primary;
+  color: @color-white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: @color-primary-light;
+  }
+}
+
+.save {
+  border: 0;
+  background: transparent;
+  color: #b5b5b5;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    color: @color-white;
+  }
+}
+
+.save-on {
+  color: #d7c07a;
+}

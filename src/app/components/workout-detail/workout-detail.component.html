@@ -1,0 +1,21 @@
+@if (workout(); as item) {
+  <article class="detail">
+    <a class="back" routerLink="/workouts">Back to workout cards</a>
+    <img [src]="item.image" [alt]="item.title" />
+    <p class="tag">{{ item.category }}</p>
+    <h2>{{ item.title }}</h2>
+    <p class="meta">{{ item.minutes }} min · {{ item.level }} · {{ item.exerciseCount }} exercises</p>
+    <p class="coach">Coached by {{ item.coach }}</p>
+    <button type="button" class="save" (click)="toggleSaved()">
+      {{ item.saved ? 'Saved' : 'Save workout' }}
+    </button>
+    <h3>Exercises</h3>
+    <ol>
+      @for (exercise of exercises(); track $index) {
+        <li>{{ exercise }}</li>
+      }
+    </ol>
+  </article>
+} @else {
+  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to workout cards</a></p>
+}
