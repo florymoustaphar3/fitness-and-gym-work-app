@@ -1,0 +1,14 @@
+<section class="rings" aria-label="Today's activity rings">
+  <h2>Today's rings</h2>
+  <ul>
+    @for (ring of rings; track ring.label) {
+      <li>
+        <div class="ring-dial" [style.background]="dial(ring.percent)">
+          <span class="ring-hole">{{ ring.percent }}%</span>
+        </div>
+        <p>{{ ring.label }}</p>
+        <p>{{ ring.value }}</p>
+      </li>
+    }
+  </ul>
+</section>

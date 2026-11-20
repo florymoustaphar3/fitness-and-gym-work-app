@@ -1,0 +1,48 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.actions {
+  height: 100%;
+  padding: 18px;
+  border: 1px solid #2a2a2a;
+  border-radius: 18px;
+  background: #1b1b1b;
+
+  h2 {
+    margin: 0 0 12px;
+    font-family: @font-display;
+    font-size: 16px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px;
+    border-radius: 10px;
+    background: #262626;
+    color: @color-white;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      background: @color-primary;
+    }
+  }
+}

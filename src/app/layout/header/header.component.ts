@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { SessionService } from '../../core/auth/session.service';
 
 interface NavLink {
   label: string;
@@ -23,8 +24,10 @@ interface NavItem extends NavLink {
 })
 export class HeaderComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly session = inject(SessionService);
 
   readonly searchRequested = output<void>();
+  protected readonly isLoggedIn = this.session.isLoggedIn;
 
   protected readonly navItems: NavItem[] = [
     { label: 'Home', path: '/' },

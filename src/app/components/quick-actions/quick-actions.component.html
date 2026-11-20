@@ -1,0 +1,10 @@
+<nav class="actions" aria-label="Quick actions">
+  <h2>Quick actions</h2>
+  <ul>
+    @for (action of actions; track action.fragment) {
+      <li>
+        <a [href]="'#' + action.fragment">{{ action.label }}</a>
+      </li>
+    }
+  </ul>
+</nav>

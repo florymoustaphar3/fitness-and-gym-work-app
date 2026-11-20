@@ -91,8 +91,12 @@
       </nav>
 
       <div class="menu-actions">
-        <a class="btn-outline" routerLink="/login" (click)="closeAll()">Login</a>
-        <a class="btn-primary" routerLink="/signup" (click)="closeAll()">Sign Up</a>
+        @if (isLoggedIn()) {
+          <a class="btn-primary" routerLink="/dashboard" (click)="closeAll()">Dashboard</a>
+        } @else {
+          <a class="btn-outline" routerLink="/login" (click)="closeAll()">Login</a>
+          <a class="btn-primary" routerLink="/signup" (click)="closeAll()">Sign Up</a>
+        }
       </div>
     </div>
   </div>

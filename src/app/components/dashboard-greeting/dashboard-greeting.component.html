@@ -1,6 +1,12 @@
 <div class="greeting">
   <div>
-    <h2 class="greeting-title">Let's Get Stronger, Alex.</h2>
+    <h2 class="greeting-title">
+      @if (firstName()) {
+        Let's Get Stronger, {{ firstName() }}.
+      } @else {
+        Let's Get Stronger.
+      }
+    </h2>
     <p class="greeting-text">You're One Workout Away From Your Weekly Goal. Keep It Going!</p>
   </div>
   <p class="greeting-range">

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { SessionService } from '../../core/auth/session.service';
 
 interface ShellLink {
   label: string;
@@ -18,7 +19,11 @@ interface ShellLink {
   },
 })
 export class AppShellComponent {
+  private readonly session = inject(SessionService);
+  private readonly router = inject(Router);
+
   protected readonly menuOpen = signal(false);
+  protected readonly currentUser = this.session.currentUser;
 
   protected readonly primaryNav: ShellLink[] = [
     { label: 'Overview', icon: 'overview', active: true },
@@ -38,5 +43,11 @@ export class AppShellComponent {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  protected logOut(): void {
+    this.session.logOut();
+    this.closeMenu();
+    void this.router.navigateByUrl('/');
   }
 }
