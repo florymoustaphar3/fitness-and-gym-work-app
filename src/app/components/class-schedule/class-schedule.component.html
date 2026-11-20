@@ -1,0 +1,68 @@
+<section class="schedule">
+  <header class="heading">
+    <div>
+      <h2>Class schedule</h2>
+      <p>Pick a session and hold your spot.</p>
+    </div>
+    <p class="crumb">FitMaker / Schedule</p>
+  </header>
+
+  <div class="days" role="tablist" aria-label="Days this week">
+    @for (entry of days; track entry.id) {
+      <button
+        type="button"
+        role="tab"
+        [class.on]="entry.id === selectedId()"
+        [attr.aria-selected]="entry.id === selectedId()"
+        (click)="selectDay(entry.id)"
+      >
+        {{ entry.short }}
+        <small>{{ entry.date }}</small>
+      </button>
+    }
+  </div>
+
+  <div class="toolbar">
+    <p>
+      {{ day().label }}@if (day().id === todayId) { · Today }
+      <span>{{ bookedCount() }} booked this week</span>
+    </p>
+    <div class="filters">
+      <button type="button" [class.on]="!bookedOnly()" (click)="showBooked(false)">All classes</button>
+      <button type="button" [class.on]="bookedOnly()" (click)="showBooked(true)">Booked</button>
+    </div>
+  </div>
+
+  <div class="list">
+    @for (session of classes(); track session.id) {
+      <article class="class">
+        <div class="when">
+          <p class="time">{{ session.time }}</p>
+          <p class="mins">{{ session.minutes }} min</p>
+        </div>
+        <div class="body">
+          <p class="tag">{{ session.category }}</p>
+          <h3>{{ session.name }}</h3>
+          <p class="meta">
+            <img [src]="session.coachImage" [alt]="session.coach" />
+            {{ session.coach }} · {{ session.studio }}
+          </p>
+        </div>
+        <div class="actions">
+          <p class="spots">{{ spotsLeft(session) }} spots left</p>
+          <button
+            type="button"
+            class="book"
+            [class.booked]="isBooked(session.id)"
+            (click)="toggleBooking(session)"
+          >
+            {{ isBooked(session.id) ? 'Booked' : 'Book class' }}
+          </button>
+          <a [routerLink]="['/workouts', session.workoutId]">View workout</a>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No booked classes on {{ day().label }}.</p>
+    }
+  </div>
+</section>
