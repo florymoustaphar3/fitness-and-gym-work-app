@@ -1,0 +1,14 @@
+<section class="panel">
+  <h3>Personal records</h3>
+  <ul>
+    @for (record of records; track record.lift) {
+      <li>
+        <div>
+          <p>{{ record.lift }}</p>
+          <p class="when">{{ record.when }}</p>
+        </div>
+        <p class="value">{{ record.value }}</p>
+      </li>
+    }
+  </ul>
+</section>

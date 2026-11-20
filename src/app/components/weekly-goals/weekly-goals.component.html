@@ -1,0 +1,16 @@
+<section class="panel">
+  <h3>Weekly goals</h3>
+  <ul>
+    @for (goal of goals; track goal.label) {
+      <li>
+        <div class="label">
+          <span>{{ goal.label }}</span>
+          <span>{{ amount(goal.done) }} / {{ amount(goal.target) }}{{ goal.unit }}</span>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <span [style.width.%]="percent(goal)"></span>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

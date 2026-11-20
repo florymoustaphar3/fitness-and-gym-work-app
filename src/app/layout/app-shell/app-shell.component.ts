@@ -43,7 +43,7 @@ export class AppShellComponent {
     { label: 'Overview', icon: 'overview', path: '/dashboard' },
     { label: 'My Workouts', icon: 'workouts', path: '/workouts' },
     { label: 'Schedule', icon: 'schedule', path: '/schedule' },
-    { label: 'My Progress', icon: 'progress' },
+    { label: 'My Progress', icon: 'progress', path: '/progress' },
   ];
 
   protected readonly secondaryNav: ShellLink[] = [
