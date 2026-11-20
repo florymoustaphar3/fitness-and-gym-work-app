@@ -6,6 +6,7 @@ import { SessionService } from '../../core/auth/session.service';
 
 @Component({
   selector: 'app-login-page',
+  standalone: true,
   imports: [LoginFormComponent],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.less',
