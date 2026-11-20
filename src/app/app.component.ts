@@ -32,7 +32,8 @@ export class AppComponent {
       !path.startsWith('/workouts') &&
       !path.startsWith('/leaderboard') &&
       !path.startsWith('/nutrition') &&
-      !path.startsWith('/schedule')
+      !path.startsWith('/schedule') &&
+      !path.startsWith('/progress')
     );
   });
 }
