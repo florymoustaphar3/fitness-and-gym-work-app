@@ -25,10 +25,8 @@ export class WorkoutDetailComponent {
     return workout ? this.library.exercisesFor(workout) : [];
   });
 
-  protected toggleSaved(): void {
+  protected equipmentLabel(): string {
     const workout = this.workout();
-    if (workout) {
-      this.library.toggleSaved(workout.id);
-    }
+    return workout ? this.library.equipmentLabel(workout.equipment) : '';
   }
 }

@@ -1,72 +1,182 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 
-export type WorkoutCategory = 'Strength' | 'Cardio' | 'Core' | 'Mobility';
+export type TrainingType = 'Strength' | 'Cardio' | 'Mobility';
+export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
+export type Equipment = 'Dumbbells' | 'Barbell' | 'Resistance bands' | 'No equipment';
+export type WorkoutGoal = 'Build muscle' | 'Lose fat' | 'Get stronger' | 'Move better' | 'Conditioning';
 
 export interface Workout {
   id: string;
   title: string;
-  category: WorkoutCategory;
+  category: TrainingType;
+  level: Difficulty;
   minutes: number;
-  level: string;
   exerciseCount: number;
-  coach: string;
+  equipment: Equipment[];
+  goal: WorkoutGoal;
+  description: string;
   image: string;
-  saved: boolean;
 }
 
-const SAVED_KEY = 'fitmaker.savedWorkouts';
-
-const EXERCISES: Record<WorkoutCategory, string[]> = {
-  Strength: ['Bench press', 'Dumbbell row', 'Shoulder press', 'Squat', 'Romanian deadlift', 'Lunge', 'Pull-up', 'Plank hold', 'Farmer carry', 'Hip thrust'],
-  Cardio: ['Jump rope', 'Bike sprint', 'Mountain climber', 'Burpee', 'High knees', 'Rowing interval', 'Skater hop', 'Battle rope'],
-  Core: ['Dead bug', 'Hollow hold', 'Side plank', 'Bird dog', 'Pallof press', 'Leg raise'],
-  Mobility: ['World greatest stretch', 'Hip opener', 'Thoracic rotation', 'Couch stretch', 'Breathing reset', 'Ankle rock'],
+const EXERCISES: Record<TrainingType, string[]> = {
+  Strength: ['Bench press', 'Dumbbell row', 'Shoulder press', 'Squat', 'Romanian deadlift', 'Lunge', 'Curl', 'Pull-up'],
+  Cardio: ['Jump rope', 'Bike sprint', 'Mountain climber', 'Burpee', 'High knees', 'Rowing interval'],
+  Mobility: ['Hip opener', 'Thoracic rotation', 'Couch stretch', 'Ankle rock', 'World greatest stretch', 'Breathing reset'],
 };
 
-const SEED: Workout[] = [
-  { id: 'upper-body-strength', title: 'Upper body strength', category: 'Strength', minutes: 45, level: 'Intermediate', exerciseCount: 8, coach: 'Sam Cole', image: '/images/hero-athlete.jpg', saved: true },
-  { id: 'hiit-express', title: 'HIIT express', category: 'Cardio', minutes: 20, level: 'Advanced', exerciseCount: 6, coach: 'Michael Harris', image: '/images/blog-hiit.jpg', saved: false },
-  { id: 'full-body-foundation', title: 'Full body foundation', category: 'Strength', minutes: 30, level: 'Beginner', exerciseCount: 7, coach: 'John Anderson', image: '/images/service-gym.jpg', saved: false },
-  { id: 'core-stability', title: 'Core & stability', category: 'Core', minutes: 25, level: 'Intermediate', exerciseCount: 6, coach: 'Tom Blake', image: '/images/service-home.jpg', saved: false },
-  { id: 'dumbbell-push', title: 'Dumbbell push', category: 'Strength', minutes: 35, level: 'Intermediate', exerciseCount: 7, coach: 'Sam Cole', image: '/images/blog-muscle.jpg', saved: true },
-  { id: 'recover-reset', title: 'Recover & reset', category: 'Mobility', minutes: 15, level: 'All levels', exerciseCount: 5, coach: 'John Anderson', image: '/images/blog-motivation.jpg', saved: false },
-  { id: 'leg-day', title: 'Leg day builder', category: 'Strength', minutes: 40, level: 'Intermediate', exerciseCount: 9, coach: 'Michael Harris', image: '/images/service-muscle.jpg', saved: false },
-  { id: 'sprint-intervals', title: 'Sprint intervals', category: 'Cardio', minutes: 18, level: 'Advanced', exerciseCount: 5, coach: 'Tom Blake', image: '/images/blog-hiit.jpg', saved: true },
-  { id: 'hip-opener', title: 'Hip opener flow', category: 'Mobility', minutes: 12, level: 'All levels', exerciseCount: 4, coach: 'John Anderson', image: '/images/blog-home.jpg', saved: false },
-  { id: 'push-pull', title: 'Push and pull', category: 'Strength', minutes: 50, level: 'Intermediate', exerciseCount: 10, coach: 'Sam Cole', image: '/images/hero-athlete.jpg', saved: false },
-  { id: 'core-burn', title: 'Core burn', category: 'Core', minutes: 20, level: 'Intermediate', exerciseCount: 6, coach: 'Tom Blake', image: '/images/service-weight.jpg', saved: false },
-  { id: 'easy-spin', title: 'Easy spin', category: 'Cardio', minutes: 25, level: 'Beginner', exerciseCount: 5, coach: 'Michael Harris', image: '/images/service-gym.jpg', saved: false },
-  { id: 'shoulder-press', title: 'Shoulder press', category: 'Strength', minutes: 30, level: 'Intermediate', exerciseCount: 7, coach: 'Sam Cole', image: '/images/blog-muscle.jpg', saved: false },
-  { id: 'mobility-flow', title: 'Mobility flow', category: 'Mobility', minutes: 20, level: 'All levels', exerciseCount: 6, coach: 'John Anderson', image: '/images/blog-motivation.jpg', saved: true },
-  { id: 'beginner-circuit', title: 'Beginner circuit', category: 'Strength', minutes: 28, level: 'Beginner', exerciseCount: 6, coach: 'Tom Blake', image: '/images/service-home.jpg', saved: false },
-  { id: 'row-power', title: 'Row power', category: 'Strength', minutes: 42, level: 'Advanced', exerciseCount: 8, coach: 'Michael Harris', image: '/images/service-muscle.jpg', saved: false },
-  { id: 'plank-series', title: 'Plank series', category: 'Core', minutes: 15, level: 'Intermediate', exerciseCount: 5, coach: 'Tom Blake', image: '/images/blog-home.jpg', saved: false },
-  { id: 'tempo-run', title: 'Tempo run', category: 'Cardio', minutes: 30, level: 'Intermediate', exerciseCount: 6, coach: 'Sam Cole', image: '/images/blog-hiit.jpg', saved: false },
-  { id: 'kettlebell', title: 'Kettlebell strength', category: 'Strength', minutes: 32, level: 'Intermediate', exerciseCount: 7, coach: 'John Anderson', image: '/images/service-weight.jpg', saved: false },
-  { id: 'yoga-reset', title: 'Yoga reset', category: 'Mobility', minutes: 18, level: 'All levels', exerciseCount: 5, coach: 'John Anderson', image: '/images/blog-diet.jpg', saved: false },
-  { id: 'glute-bridge', title: 'Glute bridge', category: 'Strength', minutes: 22, level: 'Beginner', exerciseCount: 6, coach: 'Sam Cole', image: '/images/service-gym.jpg', saved: false },
-  { id: 'boxing-cardio', title: 'Boxing cardio', category: 'Cardio', minutes: 24, level: 'Advanced', exerciseCount: 8, coach: 'Michael Harris', image: '/images/trainer-sam.jpg', saved: false },
-  { id: 'deadlift-basics', title: 'Deadlift basics', category: 'Strength', minutes: 38, level: 'Intermediate', exerciseCount: 7, coach: 'Tom Blake', image: '/images/blog-muscle.jpg', saved: false },
-  { id: 'evening-stretch', title: 'Evening stretch', category: 'Mobility', minutes: 10, level: 'All levels', exerciseCount: 4, coach: 'John Anderson', image: '/images/service-home.jpg', saved: false },
+export const WORKOUTS: Workout[] = [
+  {
+    id: 'upper-body-strength',
+    title: 'Upper body strength',
+    category: 'Strength',
+    level: 'Intermediate',
+    minutes: 45,
+    exerciseCount: 8,
+    equipment: ['Barbell', 'Dumbbells'],
+    goal: 'Get stronger',
+    description: 'Build balanced strength across your chest, back, shoulders and arms.',
+    image: '/images/hero-athlete.jpg',
+  },
+  {
+    id: 'dumbbell-push',
+    title: 'Dumbbell push',
+    category: 'Strength',
+    level: 'Intermediate',
+    minutes: 35,
+    exerciseCount: 7,
+    equipment: ['Dumbbells'],
+    goal: 'Build muscle',
+    description: 'A focused push session for your chest, shoulders and triceps.',
+    image: '/images/blog-muscle.jpg',
+  },
+  {
+    id: 'back-biceps',
+    title: 'Back & biceps',
+    category: 'Strength',
+    level: 'Intermediate',
+    minutes: 40,
+    exerciseCount: 8,
+    equipment: ['Barbell', 'Dumbbells'],
+    goal: 'Build muscle',
+    description: 'Train your pulling muscles with controlled rows and curls.',
+    image: '/images/service-muscle.jpg',
+  },
+  {
+    id: 'full-body-foundation',
+    title: 'Full body foundation',
+    category: 'Strength',
+    level: 'Beginner',
+    minutes: 30,
+    exerciseCount: 7,
+    equipment: ['Dumbbells'],
+    goal: 'Get stronger',
+    description: 'Learn the main lifts with lighter dumbbells and steady rest.',
+    image: '/images/service-gym.jpg',
+  },
+  {
+    id: 'leg-day',
+    title: 'Leg day builder',
+    category: 'Strength',
+    level: 'Intermediate',
+    minutes: 50,
+    exerciseCount: 9,
+    equipment: ['Barbell'],
+    goal: 'Get stronger',
+    description: 'Squat, hinge, and lunge through a longer lower-body session.',
+    image: '/images/service-weight.jpg',
+  },
+  {
+    id: 'row-power',
+    title: 'Row power',
+    category: 'Strength',
+    level: 'Advanced',
+    minutes: 42,
+    exerciseCount: 8,
+    equipment: ['Barbell'],
+    goal: 'Get stronger',
+    description: 'Heavy rows and carries for a stronger back.',
+    image: '/images/trainer-michael.jpg',
+  },
+  {
+    id: 'band-circuit',
+    title: 'Band circuit',
+    category: 'Strength',
+    level: 'Beginner',
+    minutes: 28,
+    exerciseCount: 6,
+    equipment: ['Resistance bands'],
+    goal: 'Build muscle',
+    description: 'A full-body circuit you can do with a set of bands.',
+    image: '/images/service-home.jpg',
+  },
+  {
+    id: 'hiit-express',
+    title: 'HIIT express',
+    category: 'Cardio',
+    level: 'Advanced',
+    minutes: 20,
+    exerciseCount: 6,
+    equipment: ['No equipment'],
+    goal: 'Lose fat',
+    description: 'Short intervals that keep your heart rate high.',
+    image: '/images/blog-hiit.jpg',
+  },
+  {
+    id: 'easy-spin',
+    title: 'Easy spin',
+    category: 'Cardio',
+    level: 'Beginner',
+    minutes: 30,
+    exerciseCount: 5,
+    equipment: ['No equipment'],
+    goal: 'Conditioning',
+    description: 'A steady bike session for aerobic base work.',
+    image: '/images/blog-motivation.jpg',
+  },
+  {
+    id: 'tempo-run',
+    title: 'Tempo run',
+    category: 'Cardio',
+    level: 'Intermediate',
+    minutes: 32,
+    exerciseCount: 6,
+    equipment: ['No equipment'],
+    goal: 'Conditioning',
+    description: 'Hold a strong pace, then finish with easy strides.',
+    image: '/images/trainer-sam.jpg',
+  },
+  {
+    id: 'mobility-flow',
+    title: 'Mobility flow',
+    category: 'Mobility',
+    level: 'Intermediate',
+    minutes: 20,
+    exerciseCount: 6,
+    equipment: ['No equipment'],
+    goal: 'Move better',
+    description: 'Open the hips and upper back before your next lift.',
+    image: '/images/blog-home.jpg',
+  },
+  {
+    id: 'recover-reset',
+    title: 'Recover & reset',
+    category: 'Mobility',
+    level: 'Beginner',
+    minutes: 15,
+    exerciseCount: 5,
+    equipment: ['No equipment'],
+    goal: 'Move better',
+    description: 'A short reset for tight hips, shoulders, and breathing.',
+    image: '/images/blog-diet.jpg',
+  },
 ];
 
 @Injectable({ providedIn: 'root' })
 export class WorkoutLibraryService {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly items = signal<Workout[]>(SEED);
-
-  readonly workouts = this.items.asReadonly();
-  readonly savedCount = computed(() => this.items().filter((workout) => workout.saved).length);
-
-  constructor() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.restoreSaved();
-    }
-  }
+  readonly workouts = WORKOUTS;
 
   workoutById(id: string): Workout | undefined {
-    return this.items().find((workout) => workout.id === id);
+    return this.workouts.find((workout) => workout.id === id);
   }
 
   exercisesFor(workout: Workout): string[] {
@@ -74,31 +184,10 @@ export class WorkoutLibraryService {
     return Array.from({ length: workout.exerciseCount }, (_, index) => pool[index % pool.length]);
   }
 
-  toggleSaved(id: string): void {
-    this.items.update((workouts) =>
-      workouts.map((workout) => (workout.id === id ? { ...workout, saved: !workout.saved } : workout)),
-    );
-    this.persistSaved();
-  }
-
-  private restoreSaved(): void {
-    const raw = localStorage.getItem(SAVED_KEY);
-    if (!raw) {
-      return;
+  equipmentLabel(equipment: Equipment[]): string {
+    if (equipment.length === 0 || equipment.includes('No equipment')) {
+      return equipment.length === 1 ? 'No equipment' : equipment.join(' & ');
     }
-    try {
-      const ids = new Set(JSON.parse(raw) as string[]);
-      this.items.update((workouts) => workouts.map((workout) => ({ ...workout, saved: ids.has(workout.id) })));
-    } catch {
-      localStorage.removeItem(SAVED_KEY);
-    }
-  }
-
-  private persistSaved(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    const ids = this.items().filter((workout) => workout.saved).map((workout) => workout.id);
-    localStorage.setItem(SAVED_KEY, JSON.stringify(ids));
+    return equipment.map((item, index) => (index === 0 ? item : item.toLowerCase())).join(' & ');
   }
 }

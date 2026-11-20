@@ -1,14 +1,11 @@
 @if (workout(); as item) {
   <article class="detail">
-    <a class="back" routerLink="/workouts">Back to workout cards</a>
+    <a class="back" routerLink="/workouts">Back to filters</a>
     <img [src]="item.image" [alt]="item.title" />
-    <p class="tag">{{ item.category }}</p>
+    <p class="tag">{{ item.category }} · {{ item.level }}</p>
     <h2>{{ item.title }}</h2>
-    <p class="meta">{{ item.minutes }} min · {{ item.level }} · {{ item.exerciseCount }} exercises</p>
-    <p class="coach">Coached by {{ item.coach }}</p>
-    <button type="button" class="save" (click)="toggleSaved()">
-      {{ item.saved ? 'Saved' : 'Save workout' }}
-    </button>
+    <p class="meta">{{ item.minutes }} min · {{ item.exerciseCount }} exercises · {{ equipmentLabel() }}</p>
+    <p>{{ item.description }}</p>
     <h3>Exercises</h3>
     <ol>
       @for (exercise of exercises(); track $index) {
@@ -17,5 +14,5 @@
     </ol>
   </article>
 } @else {
-  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to workout cards</a></p>
+  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to filters</a></p>
 }

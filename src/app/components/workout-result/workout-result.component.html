@@ -1,0 +1,10 @@
+<article class="result">
+  <img [src]="workout().image" [alt]="workout().title" />
+  <div class="copy">
+    <p class="tag">{{ workout().category }} · {{ workout().level }}</p>
+    <h3>{{ workout().title }}</h3>
+    <p class="meta">{{ workout().minutes }} min · {{ workout().exerciseCount }} exercises · {{ equipmentLabel() }}</p>
+    <p class="summary">{{ workout().description }}</p>
+    <a class="view" [routerLink]="['/workouts', workout().id]">View workout</a>
+  </div>
+</article>
