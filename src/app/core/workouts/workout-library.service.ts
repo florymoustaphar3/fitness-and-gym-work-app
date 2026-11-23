@@ -3,7 +3,7 @@ import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core
 
 export type TrainingType = 'Strength' | 'Cardio' | 'Mobility';
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
-export type Equipment = 'Dumbbells' | 'Barbell' | 'Resistance bands' | 'No equipment';
+export type Equipment = 'Dumbbells' | 'Barbell' | 'Kettlebells' | 'Resistance bands' | 'No equipment';
 export type WorkoutGoal = 'Build muscle' | 'Lose fat' | 'Get stronger' | 'Move better' | 'Conditioning';
 
 export interface Coach {
@@ -53,6 +53,29 @@ const ex = (name: string, muscle: string, sets: number, reps: string): LineupExe
 });
 
 const SEEDS: WorkoutSeed[] = [
+  {
+    id: 'kettlebell',
+    title: 'Kettlebell strength',
+    category: 'Strength',
+    level: 'Intermediate',
+    minutes: 32,
+    equipment: ['Kettlebells'],
+    goal: 'Get stronger',
+    description: 'Build power and control with swings, squats, and presses using one kettlebell.',
+    image: '/images/service-gym.jpg',
+    focus: 'Full body',
+    restLabel: '45 sec rest between sets',
+    coach: JOHN,
+    lineup: [
+      ex('Kettlebell swing', 'Posterior chain', 4, '12'),
+      ex('Goblet squat', 'Quads', 3, '10'),
+      ex('Kettlebell row', 'Back', 3, '12 each'),
+      ex('Kettlebell clean', 'Full body', 3, '8 each'),
+      ex('Kettlebell press', 'Shoulders', 3, '8 each'),
+      ex('Kettlebell deadlift', 'Hamstrings', 3, '10'),
+      ex('Turkish get-up', 'Core', 3, '3 each'),
+    ],
+  },
   {
     id: 'upper-body-strength',
     title: 'Upper body strength',
@@ -354,7 +377,7 @@ export class WorkoutLibraryService {
   calorieRange(workout: Workout): string {
     const low = Math.round((workout.minutes * 6.2) / 10) * 10;
     const high = Math.round((workout.minutes * 7.8) / 10) * 10;
-    return `${low}â€“${high} kcal`;
+    return `${low}–${high} kcal`;
   }
 
   checklistFor(workout: Workout): string[] {
