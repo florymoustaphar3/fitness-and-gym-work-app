@@ -14,6 +14,6 @@ export class NutritionPageComponent {
   private readonly title = inject(Title);
 
   constructor() {
-    this.title.setTitle('Nutrition | FitMaker');
+    this.title.setTitle('Meal Nutrition | FitMaker');
   }
 }

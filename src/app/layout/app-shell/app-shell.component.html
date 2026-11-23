@@ -14,51 +14,18 @@
   <p class="nav-label">Workspace</p>
   <nav class="nav" aria-label="Workspace">
     <ul>
-      @for (item of primaryNav; track item.label) {
+      @for (item of workspaceNav; track item.path) {
         <li>
-          @if (item.path) {
-            <a
-              class="nav-link"
-              [routerLink]="item.path"
-              [class.nav-link-active]="isCurrent(item.path)"
-              [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
-              (click)="closeMenu()"
-            >
-              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
-              {{ item.label }}
-            </a>
-          } @else {
-            <button type="button" class="nav-link">
-              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
-              {{ item.label }}
-            </button>
-          }
-        </li>
-      }
-    </ul>
-  </nav>
-
-  <nav class="nav nav-secondary" aria-label="More">
-    <ul>
-      @for (item of secondaryNav; track item.label) {
-        <li>
-          @if (item.path) {
-            <a
-              class="nav-link"
-              [routerLink]="item.path"
-              [class.nav-link-active]="isCurrent(item.path)"
-              [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
-              (click)="closeMenu()"
-            >
-              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
-              {{ item.label }}
-            </a>
-          } @else {
-            <button type="button" class="nav-link">
-              <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
-              {{ item.label }}
-            </button>
-          }
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            [class.nav-link-active]="isCurrent(item.path)"
+            [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+            (click)="closeMenu()"
+          >
+            <ng-container [ngTemplateOutlet]="navIcon" [ngTemplateOutletContext]="{ icon: item.icon }" />
+            {{ item.label }}
+          </a>
         </li>
       }
     </ul>
@@ -68,7 +35,7 @@
     <p class="membership-label">Your Membership</p>
     <p class="membership-plan">Pro Plan</p>
     <p class="membership-renewal">Next Renewal: Dec 01</p>
-    <a class="membership-manage" routerLink="/" fragment="plans">Manage Plan</a>
+    <a class="membership-manage" routerLink="/profile" (click)="closeMenu()">Manage Plan</a>
   </section>
 
   <nav class="nav nav-account" aria-label="Account">
@@ -111,20 +78,26 @@
       <span class="menu-bars" aria-hidden="true"></span>
     </button>
     <h1 class="topbar-title">{{ title() }}</h1>
-    <form class="search" role="search" (submit)="$event.preventDefault()">
+    <form class="search" role="search" (submit)="submitSearch($event)">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
         <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
       <label class="sr-only" for="dashboard-search">Search workouts and programs</label>
-      <input id="dashboard-search" type="search" placeholder="Search Workouts, Programs..." />
+      <input
+        id="dashboard-search"
+        type="search"
+        placeholder="Search Workouts, Programs..."
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+      />
     </form>
-    <button type="button" class="icon-btn" aria-label="Notifications">
+    <a class="icon-btn" routerLink="/messages" aria-label="Notifications">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V4a2 2 0 0 0-4 0v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/>
       </svg>
       <span class="notify-dot" aria-hidden="true"></span>
-    </button>
+    </a>
     <a class="user-chip" routerLink="/profile">
       <img src="/images/hero-athlete.jpg" alt="" />
       <span>{{ currentUser()?.name || 'Member' }}</span>

@@ -23,7 +23,7 @@
               role="tab"
               [class.on]="view() === item"
               [attr.aria-selected]="view() === item"
-              (click)="item === 'today' ? jumpToday() : selectView(item)"
+              (click)="onViewSelect(item)"
             >
               {{ item === 'today' ? 'Today' : item === 'day' ? 'Day' : item === 'week' ? 'Week' : 'Month' }}
             </button>
@@ -56,12 +56,7 @@
               @for (day of days; track day.id) {
                 <div class="cell" [class.focus]="day.id === focusDayId()">
                   @for (event of eventsFor(day.id, hour); track event.id) {
-                    <button
-                      type="button"
-                      class="event"
-                      [class]="event.kind"
-                      (click)="openEvent(event)"
-                    >
+                    <button type="button" class="event" [class]="event.kind" (click)="openEvent(event)">
                       <span class="event-title">{{ event.title }}</span>
                       <span class="event-meta">
                         @if (event.kind === 'completed') {
@@ -116,9 +111,7 @@
       <section class="card next">
         <p class="eyebrow">Up Next</p>
         <h3>{{ upNext().title }}</h3>
-        <p class="session-meta">
-          {{ upNextDay().short }}, Nov {{ upNextDay().date }} · 10:00–10:30 AM
-        </p>
+        <p class="session-meta">{{ upNextDay().short }}, Nov {{ upNextDay().date }} · 10:00–10:30 AM</p>
         <p class="session-meta">Live Online · {{ bookedCount() }} booked this week</p>
         <button type="button" class="link" (click)="manageBooking()">Manage Booking →</button>
       </section>

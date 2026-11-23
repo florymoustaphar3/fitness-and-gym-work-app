@@ -1,0 +1,82 @@
+@import '../../../styles/main.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-family: @font-display;
+    font-size: 28px;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #9b9b9b;
+    font-size: 13px;
+  }
+}
+
+.crumb {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-top: 1px solid #2a2a2a;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  &.unread {
+    background: fade(@color-primary, 8%);
+  }
+}
+
+.from {
+  margin: 0;
+  font-weight: 700;
+}
+
+.preview {
+  margin: 4px 0 0;
+  color: #b5b5b5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.when {
+  margin: 0;
+  flex-shrink: 0;
+  color: #8a8a8a;
+  font-size: 12px;
+  white-space: nowrap;
+}
