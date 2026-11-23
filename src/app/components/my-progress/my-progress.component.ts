@@ -38,11 +38,14 @@ const WEIGHT_POINTS: WeightPoint[] = [
   { label: 'Nov 21', kg: 78.4 },
 ];
 
-const CHART_PAD_X = 4;
-const CHART_PAD_TOP = 18;
-const CHART_PAD_BOTTOM = 4;
-const CHART_WIDTH = 100;
-const CHART_HEIGHT = 42;
+const CHART_LEFT = 44;
+const CHART_RIGHT = 18;
+const CHART_TOP = 22;
+const CHART_BOTTOM = 28;
+const CHART_WIDTH = 640;
+const CHART_HEIGHT = 220;
+const PLOT_WIDTH = CHART_WIDTH - CHART_LEFT - CHART_RIGHT;
+const PLOT_HEIGHT = CHART_HEIGHT - CHART_TOP - CHART_BOTTOM;
 
 const ACTIVE_DAYS = new Set([1, 3, 4, 6, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21]);
 
@@ -71,10 +74,15 @@ export class MyProgressComponent {
   ];
 
   protected readonly weightPoints = WEIGHT_POINTS;
-  protected readonly axisLabels = ['Oct 01', 'Oct 15', 'Nov 01', 'Nov 10', 'Nov 21'];
-  protected readonly chartMin = 77.8;
-  protected readonly chartMax = 82.6;
+  protected readonly xLabels = ['Oct 01', 'Oct 15', 'Nov 01', 'Nov 10', 'Nov 21'];
+  protected readonly yLabels = [82, 80, 78];
+  protected readonly chartMin = 77.5;
+  protected readonly chartMax = 82.5;
   protected readonly chartViewBox = `0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`;
+  protected readonly plotLeft = CHART_LEFT;
+  protected readonly plotRight = CHART_WIDTH - CHART_RIGHT;
+  protected readonly plotTop = CHART_TOP;
+  protected readonly plotBottom = CHART_HEIGHT - CHART_BOTTOM;
 
   protected readonly startKg = WEIGHT_POINTS[0].kg;
   protected readonly endKg = WEIGHT_POINTS[WEIGHT_POINTS.length - 1].kg;
@@ -96,8 +104,7 @@ export class MyProgressComponent {
     const line = this.linePath();
     const lastX = this.xFor(this.weightPoints.length - 1);
     const firstX = this.xFor(0);
-    const bottom = CHART_HEIGHT - CHART_PAD_BOTTOM;
-    return `${line} L ${lastX} ${bottom} L ${firstX} ${bottom} Z`;
+    return `${line} L ${lastX} ${this.plotBottom} L ${firstX} ${this.plotBottom} Z`;
   });
 
   protected logProgress(): void {
@@ -106,14 +113,17 @@ export class MyProgressComponent {
 
   protected xFor(index: number): number {
     const last = this.weightPoints.length - 1;
-    const inner = CHART_WIDTH - CHART_PAD_X * 2;
-    return last === 0 ? CHART_PAD_X : CHART_PAD_X + (index / last) * inner;
+    return last === 0 ? CHART_LEFT : CHART_LEFT + (index / last) * PLOT_WIDTH;
   }
 
   protected yFor(kg: number): number {
     const span = this.chartMax - this.chartMin;
-    const inner = CHART_HEIGHT - CHART_PAD_TOP - CHART_PAD_BOTTOM;
-    return CHART_PAD_TOP + (1 - (kg - this.chartMin) / span) * inner;
+    return CHART_TOP + (1 - (kg - this.chartMin) / span) * PLOT_HEIGHT;
+  }
+
+  protected xLabelAt(index: number): number {
+    const last = this.xLabels.length - 1;
+    return last === 0 ? CHART_LEFT : CHART_LEFT + (index / last) * PLOT_WIDTH;
   }
 
   private buildSmoothPath(points: WeightPoint[]): string {

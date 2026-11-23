@@ -193,26 +193,44 @@ h3 {
 }
 
 .chart {
-  position: relative;
-  height: 132px;
-  margin-top: 2px;
+  margin-top: 4px;
 
   svg {
     display: block;
     width: 100%;
-    height: 108px;
-    overflow: visible;
+    height: auto;
+    min-height: 180px;
   }
+}
+
+.grid {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.axis {
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 1.5;
+}
+
+.tick {
+  fill: #8a8a8a;
+  font-family: @font-body;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .area {
   fill: url(#weight-fill);
 }
 
-.line {
+.trend {
   fill: none;
   stroke: @color-primary;
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -220,38 +238,14 @@ h3 {
 circle {
   fill: @color-primary;
   stroke: #1a1a1a;
-  stroke-width: 1;
+  stroke-width: 1.5;
 }
 
-.chip {
-  position: absolute;
-  z-index: 1;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: fade(#000, 45%);
-  color: #f2f2f2;
-  font-size: 10px;
+.point-label {
+  fill: #f0f0f0;
+  font-family: @font-body;
+  font-size: 12px;
   font-weight: 700;
-  pointer-events: none;
-
-  &.start {
-    top: 4px;
-    left: 0;
-  }
-
-  &.end {
-    right: 0;
-    bottom: 28px;
-  }
-}
-
-.chart-axis {
-  display: flex;
-  justify-content: space-between;
-  gap: 4px;
-  margin-top: 2px;
-  color: #7d7d7d;
-  font-size: 10px;
 }
 
 .milestone {

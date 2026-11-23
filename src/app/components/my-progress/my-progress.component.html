@@ -49,26 +49,61 @@
         role="img"
         [attr.aria-label]="'Weight from ' + startKg + ' kg on Oct 01 to ' + endKg + ' kg on Nov 21.'"
       >
-        <svg [attr.viewBox]="chartViewBox" preserveAspectRatio="none" aria-hidden="true">
+        <svg [attr.viewBox]="chartViewBox" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="weight-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e3121b" stop-opacity="0.28" />
+              <stop offset="0%" stop-color="#e3121b" stop-opacity="0.3" />
               <stop offset="100%" stop-color="#e3121b" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <path class="area" [attr.d]="areaPath()" vector-effect="non-scaling-stroke" />
-          <path class="line" [attr.d]="linePath()" vector-effect="non-scaling-stroke" />
+
+          @for (tick of yLabels; track tick) {
+            <line
+              class="grid"
+              [attr.x1]="plotLeft"
+              [attr.x2]="plotRight"
+              [attr.y1]="yFor(tick)"
+              [attr.y2]="yFor(tick)"
+            />
+            <text class="tick y-tick" [attr.x]="plotLeft - 10" [attr.y]="yFor(tick) + 4" text-anchor="end">
+              {{ tick }}
+            </text>
+          }
+
+          <line class="axis" [attr.x1]="plotLeft" [attr.y1]="plotTop" [attr.x2]="plotLeft" [attr.y2]="plotBottom" />
+          <line
+            class="axis"
+            [attr.x1]="plotLeft"
+            [attr.y1]="plotBottom"
+            [attr.x2]="plotRight"
+            [attr.y2]="plotBottom"
+          />
+
+          <path class="area" [attr.d]="areaPath()" />
+          <path class="trend" [attr.d]="linePath()" />
+
           @for (point of weightPoints; track point.label; let i = $index) {
-            <circle [attr.cx]="xFor(i)" [attr.cy]="yFor(point.kg)" r="2.2" vector-effect="non-scaling-stroke" />
+            <circle [attr.cx]="xFor(i)" [attr.cy]="yFor(point.kg)" r="4" />
+          }
+
+          <text class="point-label" [attr.x]="xFor(0) + 8" [attr.y]="yFor(startKg) - 8">
+            {{ startKg | number: '1.1-1' }} Kg
+          </text>
+          <text
+            class="point-label"
+            [attr.x]="xFor(weightPoints.length - 1) - 8"
+            [attr.y]="yFor(endKg) - 8"
+            text-anchor="end"
+          >
+            {{ endKg | number: '1.1-1' }} Kg
+          </text>
+
+          @for (label of xLabels; track label; let i = $index) {
+            <text class="tick x-tick" [attr.x]="xLabelAt(i)" [attr.y]="plotBottom + 18" text-anchor="middle">
+              {{ label }}
+            </text>
           }
         </svg>
-        <span class="chip start">{{ startKg | number: '1.1-1' }} Kg</span>
-        <span class="chip end">{{ endKg | number: '1.1-1' }} Kg</span>
-        <div class="chart-axis">
-          @for (label of axisLabels; track label) {
-            <span>{{ label }}</span>
-          }
-        </div>
       </div>
     </section>
 
