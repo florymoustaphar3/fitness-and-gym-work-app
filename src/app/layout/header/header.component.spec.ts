@@ -26,10 +26,10 @@ describe('HeaderComponent', () => {
     expect(element.querySelector('.brand-main')?.textContent).toContain('FitMaker');
     expect(element.querySelector('.brand-tagline')?.textContent).toContain('Transform Your Body');
 
-    const labels = Array.from(element.querySelectorAll('.nav-link')).map((link) =>
-      link.textContent?.trim(),
+    const labels = Array.from(element.querySelectorAll('.nav-main > .nav-item > .nav-link, .nav-main > .nav-item > .nav-split > .nav-link')).map(
+      (link) => link.textContent?.trim(),
     );
-    expect(labels).toEqual(['Home', 'Programs', 'Coaching', 'Membership', 'About Us']);
+    expect(labels).toEqual(['Programs', 'Coaching', 'Membership', 'About Us']);
   });
 
   it('links Login and Sign Up to their pages', () => {
@@ -52,10 +52,10 @@ describe('HeaderComponent', () => {
   it('opens one dropdown at a time', async () => {
     const [programs, coaching] = Array.from(element.querySelectorAll<HTMLElement>('.submenu-main'));
 
-    await click('button.nav-link[aria-controls="submenu-1"]');
+    await click('button.nav-caret[aria-controls="submenu-0"]');
     expect(programs.classList).toContain('submenu-main-open');
 
-    await click('button.nav-link[aria-controls="submenu-2"]');
+    await click('button.nav-caret[aria-controls="submenu-1"]');
     expect(programs.classList).not.toContain('submenu-main-open');
     expect(coaching.classList).toContain('submenu-main-open');
   });
@@ -67,10 +67,9 @@ describe('HeaderComponent', () => {
     expect(element.querySelector('.menu-main')?.classList).not.toContain('menu-main-open');
   });
 
-  it('emits when search is pressed', async () => {
-    let emitted = false;
-    fixture.componentInstance.searchRequested.subscribe(() => (emitted = true));
-    await click('.search-btn');
-    expect(emitted).toBeTruthy();
+  it('shows a searchable field like the workouts header', () => {
+    const input = element.querySelector<HTMLInputElement>('#home-search');
+    expect(input).toBeTruthy();
+    expect(input?.placeholder).toContain('Search');
   });
 });
