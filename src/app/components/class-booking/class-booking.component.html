@@ -1,0 +1,152 @@
+<section class="booking">
+  <header class="heading">
+    <div>
+      <h2>Class Booking</h2>
+      <p>Find Your Class. Bring Your Energy.</p>
+    </div>
+    <p class="crumb">FitMaker / Class Booking</p>
+  </header>
+
+  <div class="filters">
+    <div class="pills" role="tablist" aria-label="Class categories">
+      @for (item of categories; track item) {
+        <button
+          type="button"
+          role="tab"
+          [class.on]="category() === item"
+          [attr.aria-selected]="category() === item"
+          (click)="selectCategory(item)"
+        >
+          {{ item === 'All' ? 'All Classes' : item }}
+        </button>
+      }
+    </div>
+    <p class="timezone">All times shown in GMT</p>
+  </div>
+
+  <div class="days" role="tablist" aria-label="Days this week">
+    @for (entry of days; track entry.id) {
+      <button
+        type="button"
+        role="tab"
+        [class.on]="entry.id === selectedDayId()"
+        [attr.aria-selected]="entry.id === selectedDayId()"
+        (click)="selectDay(entry.id)"
+      >
+        <span class="day-name">{{ entry.short }}</span>
+        <span class="day-date">{{ entry.date }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="layout">
+    <div class="main">
+      @if (featured(); as item) {
+        <article class="featured" [class.chosen]="isSelected(item)">
+          <div class="featured-media">
+            <img [src]="item.image" [alt]="item.name" />
+          </div>
+          <div class="featured-body">
+            <p class="tags">{{ item.category }} · {{ item.format }}</p>
+            <h3>{{ item.name }}</h3>
+            <p class="desc">{{ item.description }}</p>
+            <p class="meta">{{ item.minutes }} Min · {{ item.level }} · {{ item.coach }}</p>
+            <p class="spots-line">{{ spots() }} Spots Left At {{ item.time }}</p>
+            <button type="button" class="selected-btn" disabled>Selected class</button>
+          </div>
+        </article>
+
+        @if (moreClasses().length > 0) {
+          <section class="more">
+            <h4>More Ways To Move</h4>
+            <div class="more-grid">
+              @for (session of moreClasses(); track session.id) {
+                <button type="button" class="card" (click)="selectClass(session)">
+                  <img [src]="session.image" [alt]="session.name" />
+                  <div class="card-body">
+                    <p class="card-tag">{{ session.category }} / {{ session.included ? 'Included In Pro' : 'Add-on' }}</p>
+                    <h5>{{ session.name }}</h5>
+                    <p class="card-meta">{{ session.minutes }} Min · {{ session.coach }}</p>
+                    <p class="card-spots">{{ session.time }} · {{ spotsLeft(session) }} Spots Left</p>
+                  </div>
+                </button>
+              }
+            </div>
+          </section>
+        }
+      } @else {
+        <p class="empty">No classes match this filter for {{ day().label }}.</p>
+      }
+    </div>
+
+    <aside class="side">
+      @if (featured(); as item) {
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Your Booking</h3>
+            <span class="badge">Pro Member</span>
+          </div>
+
+          <h4>{{ item.name }}</h4>
+
+          <div class="coach">
+            <img [src]="item.coachImage" [alt]="item.coach" />
+            <div>
+              <p>{{ item.coach }}</p>
+              <span>{{ item.coachTitle }}</span>
+            </div>
+          </div>
+
+          <p class="date">{{ day().fullDate }}</p>
+
+          <div class="times" role="group" aria-label="Available times">
+            @for (slot of timeSlots(); track slot.id) {
+              <button type="button" [class.on]="slot.id === item.id" (click)="selectTime(slot)">
+                {{ slot.time }}
+              </button>
+            }
+          </div>
+
+          <p class="quick">{{ spots() }} Spots Available · {{ item.minutes }}-Minute Session</p>
+
+          <ul class="details">
+            <li>
+              <span>Location</span>
+              <strong>{{ item.format }}</strong>
+            </li>
+            <li>
+              <span>Reservation</span>
+              <strong>1 Person</strong>
+            </li>
+            <li>
+              <span>Class Price</span>
+              <strong>{{ item.included ? 'Included In Pro' : 'Paid Add-on' }}</strong>
+            </li>
+          </ul>
+
+          <div class="total">
+            <span>Due Today</span>
+            <strong>$0.00</strong>
+          </div>
+
+          @if (booked()) {
+            <p class="ok" role="status">You’re booked for this class.</p>
+            <button type="button" class="ghost" (click)="cancel()">Cancel booking</button>
+          } @else {
+            <button type="button" class="confirm" [disabled]="spots() === 0" (click)="confirm()">
+              {{ spots() === 0 ? 'Class full' : 'Confirm booking' }}
+            </button>
+          }
+
+          @if (message(); as note) {
+            <p class="error" role="alert">{{ note }}</p>
+          }
+
+          <p class="note">
+            Cancel free up to 2 hours before class. Your joining link appears in your schedule after booking.
+          </p>
+        </section>
+      }
+    </aside>
+  </div>
+</section>

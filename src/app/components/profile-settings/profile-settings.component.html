@@ -1,0 +1,242 @@
+<section class="settings">
+  <header class="heading">
+    <h2>Settings</h2>
+    <p>Your Account, Tailored To You.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Settings sections">
+    <button type="button" role="tab" [class.on]="tab() === 'general'" [attr.aria-selected]="tab() === 'general'" (click)="selectTab('general')">
+      General
+    </button>
+    <button type="button" role="tab" [class.on]="tab() === 'fitness'" [attr.aria-selected]="tab() === 'fitness'" (click)="selectTab('fitness')">
+      Fitness Goals
+    </button>
+    <button type="button" role="tab" [class.on]="tab() === 'privacy'" [attr.aria-selected]="tab() === 'privacy'" (click)="selectTab('privacy')">
+      Privacy &amp; Security
+    </button>
+    <button type="button" role="tab" [class.on]="tab() === 'billing'" [attr.aria-selected]="tab() === 'billing'" (click)="selectTab('billing')">
+      Billing
+    </button>
+  </div>
+
+  @if (tab() === 'general') {
+    <div class="grid">
+      <div class="main">
+        <section class="card">
+          <div class="card-head">
+            <h3>Personal Information</h3>
+            <p class="since">Member Since October 2026</p>
+          </div>
+
+          <div class="photo-row">
+            <img class="avatar" [src]="avatar()" [alt]="displayName()" />
+            <label class="photo-btn">
+              Change photo
+              <input type="file" accept="image/*" (change)="onPhoto($event)" />
+            </label>
+          </div>
+
+          <div class="fields">
+            <label>
+              First Name
+              <input type="text" name="first-name" autocomplete="given-name" [value]="firstName()" (input)="setField('firstName', $event)" />
+            </label>
+            <label>
+              Last Name
+              <input type="text" name="last-name" autocomplete="family-name" [value]="lastName()" (input)="setField('lastName', $event)" />
+            </label>
+            <label>
+              Email Address
+              <input type="email" name="email" autocomplete="email" [value]="email()" (input)="setField('email', $event)" />
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" name="phone" autocomplete="tel" [value]="phone()" (input)="setField('phone', $event)" />
+            </label>
+            <label>
+              Country
+              <select [value]="country()" (change)="setSelect('country', $event)">
+                @for (option of countries; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Time Zone
+              <select [value]="timeZone()" (change)="setSelect('timeZone', $event)">
+                @for (option of timeZones; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="primary" (click)="saveGeneral()">Save changes</button>
+            <button type="button" class="text" (click)="cancel()">Cancel</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Notifications</h3>
+          <ul class="toggles">
+            <li>
+              <div>
+                <p>Workout Reminders</p>
+                <span>Get nudged before booked sessions.</span>
+              </div>
+              <button type="button" class="switch" [class.on]="reminders()" [attr.aria-pressed]="reminders()" (click)="toggle('reminders')">
+                <span class="sr-only">Workout reminders</span>
+              </button>
+            </li>
+            <li>
+              <div>
+                <p>Meal Reminders</p>
+                <span>Stay on track with nutrition check-ins.</span>
+              </div>
+              <button type="button" class="switch" [class.on]="mealReminders()" [attr.aria-pressed]="mealReminders()" (click)="toggle('mealReminders')">
+                <span class="sr-only">Meal reminders</span>
+              </button>
+            </li>
+            <li>
+              <div>
+                <p>Community Updates</p>
+                <span>Leaderboard moves and coach notes.</span>
+              </div>
+              <button
+                type="button"
+                class="switch"
+                [class.on]="communityUpdates()"
+                [attr.aria-pressed]="communityUpdates()"
+                (click)="toggle('communityUpdates')"
+              >
+                <span class="sr-only">Community updates</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        @if (isAdmin()) {
+          <section class="card admin-card">
+            <h3>Admin</h3>
+            <p class="muted">Upload short exercise demos. Members never see this screen.</p>
+            <button type="button" class="secondary" (click)="openExerciseVideos()">Manage exercise videos</button>
+          </section>
+        }
+      </div>
+
+      <aside class="side">
+        <section class="card membership">
+          <p class="label">Your Membership</p>
+          <p class="plan">Pro Plan</p>
+          <p class="price">$99 <span>/ Month</span></p>
+          <p class="badge">Active</p>
+          <a class="link" href="/#plans">Manage Subscription →</a>
+        </section>
+
+        <section class="card">
+          <h3>App Preferences</h3>
+          <label>
+            Language
+            <select [value]="language()" (change)="setSelect('language', $event)">
+              @for (option of languages; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            Measurement Units
+            <select [value]="units()" (change)="setSelect('units', $event)">
+              <option value="kg">Metric (Kg, Cm)</option>
+              <option value="lb">Imperial (Lb, In)</option>
+            </select>
+          </label>
+          <label>
+            Appearance
+            <select [value]="appearance()" (change)="setSelect('appearance', $event)">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+          <button type="button" class="primary slim" (click)="saveGeneral()">Save preferences</button>
+        </section>
+
+        <section class="card security">
+          <h3>Keep Your Account Safe</h3>
+          <p class="muted">Add an extra layer of security with two-factor authentication.</p>
+          <button type="button" class="primary" (click)="toggle('twoFactorOn')">
+            {{ twoFactorOn() ? '2FA enabled' : 'Enable 2FA' }}
+          </button>
+          <button type="button" class="link-btn" (click)="selectTab('privacy')">Change Password →</button>
+        </section>
+      </aside>
+    </div>
+  }
+
+  @if (tab() === 'fitness') {
+    <section class="card wide">
+      <h3>Fitness Goals</h3>
+      <p class="muted">Pick the goal that shapes your workouts and recommendations.</p>
+      <div class="goal-grid">
+        @for (option of goals; track option) {
+          <button type="button" class="goal" [class.on]="goal() === option" (click)="selectGoal(option)">{{ option }}</button>
+        }
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" (click)="saveFitness()">Save goals</button>
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'privacy') {
+    <section class="card wide">
+      <h3>Privacy &amp; Security</h3>
+      <div class="fields single">
+        <label>
+          Current password
+          <input
+            type="password"
+            name="current-password"
+            autocomplete="current-password"
+            [value]="currentPassword()"
+            (input)="setField('currentPassword', $event)"
+          />
+        </label>
+        <label>
+          New password
+          <input
+            type="password"
+            name="new-password"
+            autocomplete="new-password"
+            placeholder="Leave blank to keep the current one"
+            [value]="nextPassword()"
+            (input)="setField('nextPassword', $event)"
+          />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" (click)="savePrivacy()">Update password</button>
+        <button type="button" class="secondary" (click)="toggle('twoFactorOn')">
+          {{ twoFactorOn() ? 'Disable 2FA' : 'Enable 2FA' }}
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'billing') {
+    <section class="card wide billing">
+      <h3>Billing</h3>
+      <p class="plan">Pro Plan</p>
+      <p class="price">$99 <span>/ Month</span></p>
+      <p class="badge">Active</p>
+      <p class="muted">Next renewal: Dec 01 · Managed on this device for now.</p>
+      <a class="link" href="/#plans">Manage Subscription →</a>
+    </section>
+  }
+
+  @if (message(); as note) {
+    <p class="status error" role="alert">{{ note }}</p>
+  } @else if (saved()) {
+    <p class="status ok" role="status">Settings saved.</p>
+  }
+</section>

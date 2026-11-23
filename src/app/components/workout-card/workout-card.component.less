@@ -8,21 +8,23 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  padding: 12px;
   border: 1px solid #2a2a2a;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #1b1b1b;
 }
 
-.photo-link {
+.photo {
   position: relative;
   display: block;
-  height: 148px;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
 img {
+  display: block;
   width: 100%;
-  height: 148px;
+  height: 168px;
   max-width: none;
   object-fit: cover;
 }
@@ -31,30 +33,34 @@ img {
   position: absolute;
   top: 12px;
   left: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: fade(#111, 72%);
   color: @color-white;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 14px 14px 16px;
+  padding: 14px 6px 6px;
 }
 
 h3 {
   margin: 0;
   font-family: @font-display;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .meta,
 .coach {
   margin: 6px 0 0;
-  color: #9b9b9b;
-  font-size: 13px;
+  color: #b5b5b5;
+  font-size: 14px;
 }
 
 .actions {
@@ -70,8 +76,8 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 38px;
+  padding: 0 18px;
   border-radius: 999px;
   background: @color-primary;
   color: @color-white;
@@ -87,9 +93,9 @@ h3 {
 .save {
   border: 0;
   background: transparent;
-  color: #b5b5b5;
+  color: #9b9b9b;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 
   &:hover {

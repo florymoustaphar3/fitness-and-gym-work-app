@@ -124,7 +124,7 @@ h3 {
 }
 
 .save-on {
-  color: #d7c07a;
+  color: #f2e4e4;
 }
 
 .stats {
@@ -202,17 +202,36 @@ h3 {
   list-style: none;
 
   li {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) 110px 88px 16px;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 10px;
-    border-radius: 10px;
+    margin-bottom: 4px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 12px;
     font-size: 14px;
 
     &:hover {
-      background: #242424;
+      background: #222;
     }
+
+    &.open {
+      border-color: #333;
+      background: #1f1f1f;
+    }
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 110px 88px 18px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 
   .num {
@@ -233,10 +252,17 @@ h3 {
   }
 
   .more {
-    color: #6f6f6f;
-    font-size: 18px;
-    line-height: 1;
-    text-align: right;
+    width: 10px;
+    height: 10px;
+    justify-self: end;
+    border-right: 2px solid #6f6f6f;
+    border-bottom: 2px solid #6f6f6f;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+
+    &.more-open {
+      transform: rotate(45deg);
+    }
   }
 }
 
@@ -338,7 +364,7 @@ h3 {
     font-size: 30px;
   }
 
-  .lineup li {
+  .lineup .row {
     grid-template-columns: 28px minmax(0, 1fr) 72px 12px;
 
     .muscle {

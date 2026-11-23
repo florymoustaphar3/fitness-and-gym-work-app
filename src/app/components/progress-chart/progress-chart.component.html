@@ -1,0 +1,74 @@
+<section class="chart-panel">
+  <header class="heading">
+    <div>
+      <h2>My Progress</h2>
+      <p>Same week as your dashboard. 177 minutes in, one workout still open.</p>
+    </div>
+    <p class="crumb">FitMaker / My Progress</p>
+  </header>
+
+  <div class="stats">
+    <article>
+      <p class="kicker">This week</p>
+      <p class="big">177 <span>min</span></p>
+      <p class="up">+18% vs last week</p>
+    </article>
+    <article>
+      <p class="kicker">Streak</p>
+      <p class="big">6 <span>days</span></p>
+      <p class="muted">One more workout keeps it going</p>
+    </article>
+    <article>
+      <p class="kicker">Workouts</p>
+      <p class="big">4 <span>/ 5</span></p>
+      <p class="muted">Friday is still open</p>
+    </article>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>{{ period() === 'week' ? 'Minutes this week' : 'Minutes this month' }}</h3>
+      <div class="periods">
+        <button type="button" [class.on]="period() === 'week'" (click)="selectPeriod('week')">Week</button>
+        <button type="button" [class.on]="period() === 'month'" (click)="selectPeriod('month')">Month</button>
+      </div>
+    </div>
+    <p class="total">{{ total() | number: '1.0-0' }} min</p>
+    <div
+      class="chart"
+      role="img"
+      [attr.aria-label]="period() === 'week' ? 'Monday 42, Tuesday 60, Wednesday 30, Thursday 45, Friday through Sunday still open.' : 'Four weeks: 140, 165, 150 and 177 minutes.'"
+    >
+      <div class="scale" aria-hidden="true">
+        <span>{{ scaleMax() }}</span>
+        <span>{{ scaleMax() / 2 }}</span>
+        <span>0</span>
+      </div>
+      <div class="plot" [style.grid-template-columns]="'repeat(' + points().length + ', minmax(0, 1fr))'">
+        @for (point of points(); track point.label) {
+          <div class="col">
+            <div class="track">
+              <div class="bar" [class.today]="point.today" [style.height.%]="height(point.minutes)"></div>
+            </div>
+            <span>{{ point.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="panel log">
+    <h3>Logged this week</h3>
+    <ul>
+      @for (session of sessions; track session.workoutId) {
+        <li>
+          <div>
+            <p>{{ session.name }}</p>
+            <p class="muted">{{ session.when }} · {{ session.minutes }} min</p>
+          </div>
+          <a [routerLink]="['/workouts', session.workoutId]">View workout</a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

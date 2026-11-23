@@ -15,18 +15,11 @@
   border: 0;
 }
 
-.heading,
-.search-row,
-.tools,
-.pager {
+.heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-}
-
-.heading {
-  align-items: flex-end;
   margin-bottom: 18px;
 
   h2 {
@@ -41,6 +34,13 @@
   }
 }
 
+.heading-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
 .crumb {
   margin: 0;
   color: #8a8a8a;
@@ -48,6 +48,41 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: @color-primary;
+  color: @color-white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: @color-primary-light;
+    color: @color-white;
+  }
+}
+
+.search-row,
+.tools,
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .search-row {
@@ -59,45 +94,31 @@
 }
 
 input,
-select,
-.filters,
-.chips button,
-.levels button,
-.pages button {
-  font: inherit;
-}
-
-input,
 select {
   width: 100%;
-  height: 42px;
+  min-height: 42px;
   padding: 0 14px;
   border: 1px solid #2a2a2a;
-  border-radius: 12px;
-  background: #171717;
+  border-radius: 999px;
+  background: #1b1b1b;
   color: @color-white;
-  outline: none;
-
-  &:focus {
-    border-color: @color-primary;
-  }
+  font: inherit;
 }
 
 .count {
   margin: 0;
-  color: #b5b5b5;
+  color: #9b9b9b;
   font-size: 14px;
   white-space: nowrap;
 }
 
 .tools {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .chips,
-.levels,
-.pages,
-.tool-actions {
+.tool-actions,
+.pages {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -105,37 +126,37 @@ select {
 }
 
 .chips button,
-.levels button,
-.pages button,
-.filters {
+.pages button {
   min-height: 36px;
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
   background: #2a2a2a;
   color: #d7d7d7;
+  font: inherit;
+  font-size: 14px;
   cursor: pointer;
+
+  &:hover {
+    color: @color-white;
+  }
 }
 
 .chip-on,
-.page-on,
-.filters {
+.page-on {
   background: @color-primary;
   color: @color-white;
+  font-weight: 700;
 }
 
 .sort {
   min-width: 150px;
 }
 
-.levels {
-  margin-bottom: 16px;
-}
-
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .empty {
@@ -146,7 +167,7 @@ select {
 .pager {
   margin-top: 18px;
   color: #9b9b9b;
-  font-size: 13px;
+  font-size: 14px;
 
   p {
     margin: 0;
@@ -160,17 +181,22 @@ select {
 
 @media (max-width: 1100px) {
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
   .heading,
+  .heading-side,
   .search-row,
   .tools,
   .pager {
-    align-items: stretch;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-btn {
+    width: 100%;
   }
 
   .cards {

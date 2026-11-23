@@ -13,7 +13,9 @@
       <h3>{{ item.title }}</h3>
       <p class="summary">{{ item.description }}</p>
       <div class="hero-actions">
-        <button type="button" class="start">Start workout</button>
+        <button type="button" class="start" (click)="startSession()">
+          {{ sessionOn() ? 'Workout started' : 'Start workout' }}
+        </button>
         <button
           type="button"
           class="save"
@@ -51,6 +53,10 @@
     </div>
   </section>
 
+  @if (sessionOn()) {
+    <app-rest-timer [restLabel]="item.restLabel" />
+  }
+
   <div class="grid">
     <section class="panel">
       <div class="panel-head">
@@ -58,13 +64,28 @@
         <p>{{ item.restLabel }}</p>
       </div>
       <ol class="lineup">
-        @for (exercise of numberedLineup(); track $index) {
-          <li>
-            <span class="num">{{ exercise.number }}</span>
-            <span class="name">{{ exercise.name }}</span>
-            <span class="muscle">{{ exercise.muscle }}</span>
-            <span class="sets">{{ exercise.sets }} × {{ exercise.reps }}</span>
-            <span class="more" aria-hidden="true">›</span>
+        @for (exercise of numberedLineup(); track exercise.key) {
+          <li [class.open]="openExercise() === exercise.key">
+            <button
+              type="button"
+              class="row"
+              [attr.aria-expanded]="openExercise() === exercise.key"
+              (click)="toggleExercise(exercise.key)"
+            >
+              <span class="num">{{ exercise.number }}</span>
+              <span class="name">{{ exercise.name }}</span>
+              <span class="muscle">{{ exercise.muscle }}</span>
+              <span class="sets">{{ exercise.sets }} × {{ exercise.reps }}</span>
+              <span class="more" [class.more-open]="openExercise() === exercise.key" aria-hidden="true"></span>
+            </button>
+            @if (openExercise() === exercise.key) {
+              <app-exercise-step
+                [name]="exercise.name"
+                [muscle]="exercise.muscle"
+                [sets]="exercise.sets"
+                [reps]="exercise.reps"
+              />
+            }
           </li>
         }
       </ol>
@@ -85,7 +106,7 @@
       <section class="panel">
         <h3>Before you begin</h3>
         <ul class="checks">
-          @for (line of checklist(); track $index) {
+          @for (line of checklist(); track line) {
             <li>{{ line }}</li>
           }
         </ul>
@@ -94,5 +115,5 @@
     </aside>
   </div>
 } @else {
-  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to filters</a></p>
+  <p class="missing">That workout is not in the library. <a routerLink="/workouts">Back to workout cards</a></p>
 }

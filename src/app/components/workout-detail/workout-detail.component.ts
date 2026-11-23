@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { ExerciseStepComponent } from '../exercise-step/exercise-step.component';
+import { RestTimerComponent } from '../rest-timer/rest-timer.component';
 import { WorkoutLibraryService } from '../../core/workouts/workout-library.service';
 
 @Component({
   selector: 'app-workout-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, RestTimerComponent, ExerciseStepComponent],
   templateUrl: './workout-detail.component.html',
   styleUrl: './workout-detail.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,15 +40,26 @@ export class WorkoutDetailComponent {
       ? 'Choose a weight you can control through every rep. Stop if you feel sharp pain.'
       : 'Move at a pace you can control. Stop if you feel sharp pain.';
   });
+  protected readonly sessionOn = signal(false);
+  protected readonly openExercise = signal<string | null>(null);
   protected readonly numberedLineup = computed(() =>
     (this.workout()?.lineup ?? []).map((exercise, index) => ({
       ...exercise,
       number: String(index + 1).padStart(2, '0'),
+      key: `${exercise.name}-${index}`,
     })),
   );
 
   constructor() {
     afterNextRender(() => this.library.restoreSaved());
+  }
+
+  protected startSession(): void {
+    this.sessionOn.set(true);
+  }
+
+  protected toggleExercise(key: string): void {
+    this.openExercise.update((current) => (current === key ? null : key));
   }
 
   protected toggleSaved(): void {

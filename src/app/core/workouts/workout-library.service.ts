@@ -264,24 +264,24 @@ const SEEDS: WorkoutSeed[] = [
     ],
   },
   {
-    id: 'steady-run',
-    title: 'Easy steady run',
+    id: 'easy-spin',
+    title: 'Easy spin',
     category: 'Cardio',
     level: 'Beginner',
     minutes: 30,
     equipment: ['No equipment'],
     goal: 'Conditioning',
-    description: 'A steady, easy-effort run for aerobic base work.',
+    description: 'A steady bike session for aerobic base work.',
     image: '/images/blog-motivation.jpg',
     focus: 'Cardio',
-    restLabel: 'Walk recovery between efforts',
+    restLabel: 'Easy spin between efforts',
     coach: MICHAEL,
     lineup: [
-      ex('Easy jog warm-up', 'Full body', 1, '5 min'),
-      ex('Steady jog', 'Legs', 1, '20 min'),
-      ex('Walk recovery', 'Legs', 1, '3 min'),
-      ex('Leg swings', 'Hips', 2, '10 each'),
-      ex('Standing stretch', 'Full body', 1, '2 min'),
+      ex('Easy spin warm-up', 'Legs', 1, '5 min'),
+      ex('Steady spin', 'Legs', 1, '18 min'),
+      ex('Seated climb', 'Legs', 3, '1 min'),
+      ex('Easy spin recovery', 'Legs', 1, '4 min'),
+      ex('Hip flexor stretch', 'Hips', 1, '2 min'),
     ],
   },
   {
@@ -361,7 +361,6 @@ export class WorkoutLibraryService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly savedIds = signal<ReadonlySet<string>>(new Set());
   readonly savedCount = computed(() => this.savedIds().size);
-
   readonly workouts = WORKOUTS;
 
   workoutById(id: string): Workout | undefined {
@@ -369,8 +368,8 @@ export class WorkoutLibraryService {
   }
 
   equipmentLabel(equipment: Equipment[]): string {
-    if (equipment.includes('No equipment')) {
-      return 'No equipment';
+    if (equipment.length === 0 || equipment.includes('No equipment')) {
+      return equipment.length === 1 ? 'No equipment' : equipment.join(' & ');
     }
     return equipment.map((item, index) => (index === 0 ? item : item.toLowerCase())).join(' & ');
   }
@@ -378,7 +377,7 @@ export class WorkoutLibraryService {
   calorieRange(workout: Workout): string {
     const low = Math.round((workout.minutes * 6.2) / 10) * 10;
     const high = Math.round((workout.minutes * 7.8) / 10) * 10;
-    return `${low}â€“${high} kcal`;
+    return `${low}–${high} kcal`;
   }
 
   checklistFor(workout: Workout): string[] {

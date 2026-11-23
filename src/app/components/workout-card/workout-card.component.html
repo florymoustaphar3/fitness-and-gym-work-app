@@ -1,5 +1,5 @@
 <article class="card">
-  <a class="photo-link" [routerLink]="['/workouts', workout().id]">
+  <a class="photo" [routerLink]="['/workouts', workout().id]">
     <img [src]="workout().image" [alt]="workout().title" />
     <span class="tag">{{ workout().category }}</span>
   </a>

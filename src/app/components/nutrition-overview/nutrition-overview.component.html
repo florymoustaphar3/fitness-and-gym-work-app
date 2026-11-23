@@ -1,0 +1,114 @@
+<section class="nutrition">
+  <header class="heading">
+    <div>
+      <h2>Meal Nutrition</h2>
+      <p>Fuel Your Goals, One Meal At A Time.</p>
+    </div>
+    <p class="crumb">FitMaker / Meal Nutrition</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="date-nav">
+      <button type="button" class="nav-btn" aria-label="Previous day" (click)="shiftDay(-1)">←</button>
+      <p>{{ dateTitle() }}</p>
+      <button type="button" class="nav-btn" aria-label="Next day" (click)="shiftDay(1)">→</button>
+    </div>
+    <button type="button" class="log" (click)="logMeal()">+ Log a meal</button>
+  </div>
+
+  <div class="macros">
+    @for (macro of macros(); track macro.label) {
+      <article>
+        <p class="label">{{ macro.label }}</p>
+        <p class="value">
+          {{ macro.eaten | number: '1.0-0' }}
+          <span>/ {{ macro.target | number: '1.0-0' }} {{ macro.unit }}</span>
+        </p>
+        <div class="bar" [class]="macro.tone" aria-hidden="true">
+          <span [style.width.%]="macroPercent(macro)"></span>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="board">
+    <div class="main">
+      @if (featured(); as meal) {
+        <article class="featured">
+          <img [src]="meal.image" [alt]="meal.title" />
+          <div class="featured-body">
+            <p class="tag">{{ meal.slot }} · {{ meal.time }} · Logged</p>
+            <h3>{{ meal.title }}</h3>
+            <p class="desc">{{ meal.description }}</p>
+            <p class="meal-stats">{{ meal.kcal }} Kcal · {{ meal.protein }} G Protein</p>
+            <div class="actions">
+              <button type="button" class="primary">View recipe</button>
+              <button type="button" class="text" (click)="editPortion()">Edit Portion →</button>
+            </div>
+            @if (portionNote()) {
+              <p class="note" role="status">Portion editor coming soon for this meal.</p>
+            }
+          </div>
+        </article>
+      }
+
+      <section class="others">
+        <h3>Other Meals Today</h3>
+        <div class="other-grid">
+          @for (meal of otherMeals(); track meal.id) {
+            <button type="button" class="other" (click)="selectMeal(meal.id)">
+              <img [src]="meal.image" [alt]="meal.title" />
+              <div>
+                <p class="slot">{{ meal.slot }}</p>
+                <h4>{{ meal.title }}</h4>
+                <p class="kcal">{{ meal.kcal }} Kcal</p>
+                <p class="logged">✓ Logged</p>
+              </div>
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      @if (featured(); as meal) {
+        <section class="card bowl">
+          <h3>Inside Your Bowl</h3>
+          <div class="bowl-macros">
+            <p><strong>{{ meal.protein }} G</strong><span>Protein</span></p>
+            <p><strong>{{ meal.carbs }} G</strong><span>Carbs</span></p>
+            <p><strong>{{ meal.fats }} G</strong><span>Fats</span></p>
+          </div>
+          <ul>
+            @for (item of meal.ingredients; track item.name) {
+              <li>
+                <span>{{ item.name }}</span>
+                <strong>{{ item.grams }} G</strong>
+              </li>
+            } @empty {
+              <li class="empty">Select lunch or open a meal with a full ingredient list.</li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="card water">
+        <h3>Stay Hydrated</h3>
+        <p class="water-total">{{ water() | number: '1.1-1' }} / {{ waterGoal | number: '1.1-1' }} L</p>
+        <div class="glasses" aria-hidden="true">
+          @for (glass of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; track glass) {
+            <span [class.on]="glassFilled(glass)"></span>
+          }
+        </div>
+        <p class="water-meta">{{ glassesFilled() }} Of {{ glassCount }} Glasses · {{ glassMl }} Ml Each</p>
+        <button type="button" class="primary wide" (click)="addWater()" [disabled]="water() >= waterGoal">
+          + Add {{ glassMl }} ml
+        </button>
+      </section>
+    </aside>
+  </div>
+
+  @if (loggedNote()) {
+    <p class="status" role="status">Meal log opened. Your next entry will appear in today’s list.</p>
+  }
+</section>

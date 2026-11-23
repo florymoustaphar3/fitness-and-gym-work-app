@@ -25,6 +25,20 @@ export class AppComponent {
 
   protected readonly showSiteChrome = computed(() => {
     const path = this.url().split(/[?#]/)[0];
-    return path !== '/login' && path !== '/signup' && !path.startsWith('/dashboard') && !path.startsWith('/workouts');
+    return (
+      path !== '/login' &&
+      path !== '/signup' &&
+      !path.startsWith('/dashboard') &&
+      !path.startsWith('/workouts') &&
+      !path.startsWith('/schedule') &&
+      !path.startsWith('/classes') &&
+      !path.startsWith('/progress') &&
+      !path.startsWith('/nutrition') &&
+      !path.startsWith('/messages') &&
+      !path.startsWith('/leaderboard') &&
+      !path.startsWith('/profile') &&
+      !path.startsWith('/admin') &&
+      !path.startsWith('/onboarding')
+    );
   });
 }

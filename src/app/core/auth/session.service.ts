@@ -1,9 +1,12 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, afterNextRender, computed, inject, signal } from '@angular/core';
 
+export type UserRole = 'admin' | 'member';
+
 export interface SessionUser {
   name: string;
   email: string;
+  role: UserRole;
 }
 
 interface StoredAccount extends SessionUser {
@@ -21,6 +24,7 @@ export class SessionService {
 
   readonly currentUser = this.user.asReadonly();
   readonly isLoggedIn = computed(() => this.user() !== null);
+  readonly isAdmin = computed(() => this.user()?.role === 'admin');
 
   constructor() {
     afterNextRender(() => this.restore());
@@ -31,6 +35,7 @@ export class SessionService {
       return;
     }
     this.restored = true;
+    this.ensureAdminAccount();
     this.user.set(this.readSession());
   }
 
@@ -48,9 +53,10 @@ export class SessionService {
     if (accounts.some((account) => account.email === normalizedEmail)) {
       return 'An account with that email already exists. Log in instead.';
     }
-    accounts.push({ name: trimmedName, email: normalizedEmail, password });
+    const role: UserRole = accounts.length === 0 ? 'admin' : 'member';
+    accounts.push({ name: trimmedName, email: normalizedEmail, password, role });
     this.writeAccounts(accounts);
-    this.persist({ name: trimmedName, email: normalizedEmail });
+    this.persist({ name: trimmedName, email: normalizedEmail, role });
     return null;
   }
 
@@ -60,6 +66,7 @@ export class SessionService {
     if (credentialsError) {
       return credentialsError;
     }
+    this.ensureAdminAccount();
     const account = this.readAccounts().find((item) => item.email === normalizedEmail);
     if (!account) {
       return 'No account for that email. Sign up first.';
@@ -67,7 +74,47 @@ export class SessionService {
     if (account.password !== password) {
       return 'That password does not match.';
     }
-    this.persist({ name: account.name, email: account.email });
+    this.persist({ name: account.name, email: account.email, role: account.role });
+    return null;
+  }
+
+  updateProfile(name: string, email: string, currentPassword: string, nextPassword: string): string | null {
+    const current = this.user();
+    if (!current) {
+      return 'Log in to update your profile.';
+    }
+    const trimmedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!trimmedName) {
+      return 'Enter your name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return 'Enter a valid email.';
+    }
+    const accounts = this.readAccounts();
+    const index = accounts.findIndex((account) => account.email === current.email);
+    if (index < 0) {
+      return 'Account not found. Log in again.';
+    }
+    const emailChanged = normalizedEmail !== current.email;
+    const passwordChanged = nextPassword.length > 0;
+    if ((emailChanged || passwordChanged) && accounts[index].password !== currentPassword) {
+      return 'Current password does not match.';
+    }
+    if (passwordChanged && nextPassword.length < 6) {
+      return 'New password must be at least 6 characters.';
+    }
+    if (emailChanged && accounts.some((account) => account.email === normalizedEmail)) {
+      return 'An account with that email already exists.';
+    }
+    accounts[index] = {
+      ...accounts[index],
+      name: trimmedName,
+      email: normalizedEmail,
+      password: passwordChanged ? nextPassword : accounts[index].password,
+    };
+    this.writeAccounts(accounts);
+    this.persist({ name: trimmedName, email: normalizedEmail, role: accounts[index].role });
     return null;
   }
 
@@ -98,6 +145,18 @@ export class SessionService {
     return null;
   }
 
+  private ensureAdminAccount(): void {
+    const accounts = this.readAccounts();
+    if (accounts.length === 0) {
+      return;
+    }
+    if (accounts.some((account) => account.role === 'admin')) {
+      return;
+    }
+    accounts[0] = { ...accounts[0], role: 'admin' };
+    this.writeAccounts(accounts);
+  }
+
   private readSession(): SessionUser | null {
     if (!isPlatformBrowser(this.platformId)) {
       return null;
@@ -109,7 +168,12 @@ export class SessionService {
     try {
       const parsed = JSON.parse(raw) as Partial<SessionUser>;
       if (typeof parsed.name === 'string' && typeof parsed.email === 'string') {
-        return { name: parsed.name, email: parsed.email };
+        const account = this.readAccounts().find((item) => item.email === parsed.email);
+        return {
+          name: parsed.name,
+          email: parsed.email,
+          role: account?.role ?? parsed.role ?? 'member',
+        };
       }
     } catch {
       return null;
@@ -126,8 +190,23 @@ export class SessionService {
       return [];
     }
     try {
-      const parsed = JSON.parse(raw) as StoredAccount[];
-      return Array.isArray(parsed) ? parsed : [];
+      const parsed = JSON.parse(raw) as Partial<StoredAccount>[];
+      if (!Array.isArray(parsed)) {
+        return [];
+      }
+      return parsed
+        .filter(
+          (account): account is StoredAccount =>
+            typeof account.name === 'string' &&
+            typeof account.email === 'string' &&
+            typeof account.password === 'string',
+        )
+        .map((account) => ({
+          name: account.name,
+          email: account.email,
+          password: account.password,
+          role: account.role === 'admin' ? 'admin' : 'member',
+        }));
     } catch {
       return [];
     }

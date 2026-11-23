@@ -7,7 +7,9 @@
 
 :host {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: @shell-bg;
   color: @color-text-on-dark;
   font-family: @font-body;
@@ -42,11 +44,9 @@ input {
   flex-direction: column;
   width: 248px;
   flex-shrink: 0;
-  align-self: flex-start;
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  height: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 20px 14px 16px;
   background: #141414;
   border-right: 1px solid @shell-line;
@@ -107,9 +107,9 @@ input {
   }
 }
 
-.nav-secondary {
-  margin-top: 14px;
-}
+// .nav-secondary {
+//   margin-top: 14px;
+// }
 
 .nav-link {
   display: flex;
@@ -156,7 +156,7 @@ input {
 }
 
 .membership {
-  margin-top: 14px;
+  margin-top: auto;
   padding: 14px;
   border: 1px solid @shell-line;
   border-radius: 14px;
@@ -200,8 +200,7 @@ input {
 }
 
 .nav-account {
-  margin-top: auto;
-  padding-top: 16px;
+  padding-top: 12px;
 }
 
 .workspace {
@@ -209,11 +208,14 @@ input {
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .topbar {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 14px;
   padding: 16px 22px;
   border-bottom: 1px solid @shell-line;
@@ -299,6 +301,7 @@ input {
   background: #171717;
   color: @color-white;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .icon-btn {
@@ -332,7 +335,9 @@ input {
   height: 40px;
   padding: 0 12px 0 4px;
   border-radius: 999px;
+  color: inherit;
   font-size: 14px;
+  text-decoration: none;
 
   img {
     width: 32px;
@@ -349,6 +354,10 @@ input {
 }
 
 .workspace-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: 18px 22px 32px;
 }
 
@@ -369,6 +378,8 @@ input {
     top: 0;
     bottom: 0;
     left: 0;
+    height: 100vh;
+    height: 100dvh;
     transform: translateX(-105%);
     transition: transform 0.2s ease;
   }

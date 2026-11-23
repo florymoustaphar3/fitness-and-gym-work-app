@@ -1,0 +1,132 @@
+<section class="filters-page">
+  <a class="back" routerLink="/workouts">Back to workout cards</a>
+  <header class="heading">
+    <div>
+      <h2>Workout filters</h2>
+      <p>A workout that fits your day.</p>
+    </div>
+    <p class="crumb">FitMaker / Workout filters</p>
+  </header>
+
+  <div class="layout">
+    <form class="panel" (submit)="$event.preventDefault(); showResults()">
+      <div class="panel-head">
+        <h3>Filters ({{ activeCount() }})</h3>
+        <button type="button" class="reset" (click)="reset()">Reset all</button>
+      </div>
+
+      <fieldset>
+        <legend>Training type</legend>
+        <div class="pills">
+          @for (type of trainingTypes; track type) {
+            <button type="button" [class.pill-on]="training() === type" (click)="chooseTraining(type)">
+              {{ type }}
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Difficulty</legend>
+        @for (level of difficulties; track level) {
+          <label class="check">
+            <input type="checkbox" [checked]="levels().includes(level)" (change)="toggleLevel(level)" />
+            <span>{{ level }}</span>
+          </label>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Duration</legend>
+        <p class="duration">{{ durationLabel() }}</p>
+        <div class="slider">
+          <span class="track"></span>
+          <span class="fill" [style.left.%]="minPercent()" [style.right.%]="100 - maxPercent()"></span>
+          <input
+            type="range"
+            min="15"
+            max="60"
+            step="5"
+            aria-label="Minimum duration"
+            [value]="minMinutes()"
+            (input)="setMinutes('min', $any($event.target).value)"
+          />
+          <input
+            type="range"
+            min="15"
+            max="60"
+            step="5"
+            aria-label="Maximum duration"
+            [value]="maxMinutes()"
+            (input)="setMinutes('max', $any($event.target).value)"
+          />
+        </div>
+        <div class="scale">
+          <span>15 min</span>
+          <span>60+ min</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Equipment</legend>
+        @for (item of equipmentOptions; track item) {
+          <label class="check">
+            <input type="checkbox" [checked]="equipment().includes(item)" (change)="toggleEquipment(item)" />
+            <span>{{ item }}</span>
+          </label>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Workout goal</legend>
+        <select [value]="goal()" (change)="setGoal($any($event.target).value)">
+          @for (item of goals; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </fieldset>
+
+      <button class="show" type="submit">Show {{ matchLabel(matches().length) }}</button>
+    </form>
+
+    <div class="results" id="workout-results">
+      <div class="results-head">
+        <h3>
+          {{ matches().length }}
+          {{ matches().length === 1 ? 'workout matches' : 'workouts match' }} your goals
+        </h3>
+        <label class="sort">
+          <span class="sr-only">Sort workouts</span>
+          <select [value]="sort()" (change)="setSort($any($event.target).value)">
+            <option value="recommended">Recommended</option>
+            <option value="shortest">Shortest</option>
+            <option value="longest">Longest</option>
+          </select>
+        </label>
+      </div>
+
+      @if (chips().length > 0) {
+        <ul class="chips">
+          @for (chip of chips(); track chip.id) {
+            <li>
+              <button type="button" (click)="removeChip(chip.id)">
+                {{ chip.label }}
+                <span aria-hidden="true">×</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (matches().length === 0) {
+        <p class="empty">No workouts match these filters. Reset them or widen the duration.</p>
+      } @else {
+        <div class="list">
+          @for (workout of matches(); track workout.id) {
+            <app-workout-result [workout]="workout" />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+<section class="board">
+  <header class="heading">
+    <div>
+      <h2>Leaderboard</h2>
+      <p>Show up. Move up. Celebrate together.</p>
+    </div>
+    <p class="crumb">FitMaker / Leaderboard</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="periods" role="tablist" aria-label="Leaderboard period">
+      @for (item of periods; track item.id) {
+        <button
+          type="button"
+          role="tab"
+          [class.on]="period() === item.id"
+          [attr.aria-selected]="period() === item.id"
+          (click)="setPeriod(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+    <p class="range">{{ board().range }}</p>
+  </div>
+
+  <div class="stage">
+    <article class="podium">
+      <p class="kicker">#2 {{ board().placeScope }}</p>
+      <img [src]="board().second.image" [alt]="board().second.name" />
+      <h3>{{ board().second.name }}</h3>
+      <p class="score">{{ points(board().second.points) }} pts</p>
+      <p class="note">{{ board().second.note }}</p>
+    </article>
+
+    <article class="podium leader">
+      <p class="kicker">{{ board().leaderLabel }}</p>
+      <img [src]="board().leader.image" [alt]="board().leader.name" />
+      <h3>{{ board().leader.name }}</h3>
+      <p class="score">{{ points(board().leader.points) }} pts</p>
+      <p class="note">{{ board().leader.note }}</p>
+    </article>
+
+    <article class="podium">
+      <p class="kicker">#3 {{ board().placeScope }}</p>
+      <img [src]="board().third.image" [alt]="board().third.name" />
+      <h3>{{ board().third.name }}</h3>
+      <p class="score">{{ points(board().third.points) }} pts</p>
+      <p class="note">{{ board().third.note }}</p>
+    </article>
+
+    <article class="rank-card">
+      <p class="kicker">{{ board().rankLabel }}</p>
+      <p class="rank">#{{ board().rank }}</p>
+      <h3>{{ board().percentile }}</h3>
+      <p class="points-line">{{ points(board().points) }} points · {{ board().changeText }}</p>
+      <p class="gap">{{ board().gap }}</p>
+    </article>
+  </div>
+
+  <div class="lower">
+    <section class="panel climb">
+      <div class="panel-head">
+        <h3>Keep climbing</h3>
+        <p>{{ board().membersLabel }}</p>
+      </div>
+      <div class="table" role="table" aria-label="Rankings">
+        <div class="row head" role="row">
+          <span role="columnheader">Rank</span>
+          <span role="columnheader">Member</span>
+          <span role="columnheader">Workouts</span>
+          <span role="columnheader">Points</span>
+          <span role="columnheader">Change</span>
+        </div>
+        @for (row of board().rows; track row.rank) {
+          <div class="row" role="row" [class.you]="row.you">
+            <span role="cell">{{ row.rank }}</span>
+            <span class="member" role="cell">
+              <img [src]="row.image" [alt]="" />
+              @if (row.you) {
+                {{ youName() }} (you)
+              } @else {
+                {{ row.name }}
+              }
+            </span>
+            <span role="cell">{{ row.workouts }}</span>
+            <span role="cell">{{ points(row.points) }}</span>
+            <span role="cell">
+              @if (row.change === null) {
+                <span class="flat">—</span>
+              } @else if (row.change > 0) {
+                <span class="up">↑ {{ row.change }}</span>
+              } @else {
+                <span class="down">↓ {{ -row.change }}</span>
+              }
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>Finish strong</h3>
+        <p class="goal">{{ board().goalLabel }}</p>
+        <div class="bar" aria-hidden="true">
+          <span [style.width.%]="progress()"></span>
+        </div>
+        <p class="progress">{{ board().goalProgress }}</p>
+        <a class="find" routerLink="/workouts">Find a workout</a>
+      </section>
+
+      <section class="panel">
+        <h3>Every effort counts</h3>
+        <p class="effort">
+          Earn points for completed workouts, active minutes and consistency. Rankings reset every Monday.
+        </p>
+        <button type="button" class="rules" [attr.aria-expanded]="rulesOpen()" (click)="toggleRules()">
+          See how points work →
+        </button>
+        @if (rulesOpen()) {
+          <p class="rules-copy">
+            A finished workout is worth 400 points. Every active minute adds 2 points, and each streak day adds 50.
+            The board resets every Monday.
+          </p>
+        }
+      </section>
+    </aside>
+  </div>
+</section>
