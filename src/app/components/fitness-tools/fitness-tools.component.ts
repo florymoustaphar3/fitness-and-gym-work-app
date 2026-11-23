@@ -83,7 +83,7 @@ export class FitnessToolsComponent {
   private scrollByCard(direction: -1 | 1): void {
     const viewport = this.viewport().nativeElement;
     const card = viewport.querySelector<HTMLElement>('.tool-card');
-    const amount = (card?.offsetWidth ?? 240) + 18;
+    const amount = (card?.offsetWidth ?? 220) + 14;
     viewport.scrollBy({ left: direction * amount, behavior: 'smooth' });
   }
 

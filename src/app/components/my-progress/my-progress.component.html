@@ -1,0 +1,161 @@
+<section class="progress">
+  <header class="heading">
+    <div>
+      <h2>My Progress</h2>
+      <p>Small Steps. Measurable Results.</p>
+    </div>
+    <div class="heading-actions">
+      <p class="range">{{ rangeLabel }}</p>
+      <button type="button" class="log" (click)="logProgress()">+ Log progress</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    @for (stat of stats; track stat.label) {
+      <article>
+        <div class="stat-top">
+          <p class="label">{{ stat.label }}</p>
+          <span class="stat-icon" aria-hidden="true">
+            @switch (stat.icon) {
+              @case ('weight') {
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a3 3 0 0 0-2.8 2H5v2h1.1l1.4 10.2A2 2 0 0 0 9.5 19h5a2 2 0 0 0 2-1.8L17.9 7H19V5h-4.2A3 3 0 0 0 12 3zm0 2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
+              }
+              @case ('workouts') {
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 8H4v8h3zm13 0h-3v8h3zM9 10h6v4H9z"/></svg>
+              }
+              @case ('bodyfat') {
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v1H5v2h2v7a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-7h2V8h-2V7a5 5 0 0 0-5-5z"/></svg>
+              }
+              @case ('streak') {
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2s1 3 1 5a3 3 0 0 1-2 2.8C9 8 8 6 8 6s-4 4-4 8a8 8 0 0 0 16 0c0-5-4-8-8-12z"/></svg>
+              }
+            }
+          </span>
+        </div>
+        <p class="value">{{ stat.value }}</p>
+        <p class="note" [class.down]="stat.down">{{ stat.note }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="board">
+    <section class="card chart-card">
+      <div class="card-head">
+        <h3>Weight Trend</h3>
+        <p class="muted">A Steady Move Toward Your Goal.</p>
+      </div>
+      <div
+        class="chart"
+        role="img"
+        [attr.aria-label]="'Weight from ' + startKg + ' kg on Oct 01 to ' + endKg + ' kg on Nov 21.'"
+      >
+        <svg [attr.viewBox]="chartViewBox" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="weight-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e3121b" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#e3121b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          @for (tick of yLabels; track tick) {
+            <line
+              class="grid"
+              [attr.x1]="plotLeft"
+              [attr.x2]="plotRight"
+              [attr.y1]="yFor(tick)"
+              [attr.y2]="yFor(tick)"
+            />
+            <text class="tick y-tick" [attr.x]="plotLeft - 10" [attr.y]="yFor(tick) + 4" text-anchor="end">
+              {{ tick }}
+            </text>
+          }
+
+          <line class="axis" [attr.x1]="plotLeft" [attr.y1]="plotTop" [attr.x2]="plotLeft" [attr.y2]="plotBottom" />
+          <line
+            class="axis"
+            [attr.x1]="plotLeft"
+            [attr.y1]="plotBottom"
+            [attr.x2]="plotRight"
+            [attr.y2]="plotBottom"
+          />
+
+          <path class="area" [attr.d]="areaPath()" />
+          <path class="trend" [attr.d]="linePath()" />
+
+          @for (point of weightPoints; track point.label; let i = $index) {
+            <circle [attr.cx]="xFor(i)" [attr.cy]="yFor(point.kg)" r="4" />
+          }
+
+          <text class="point-label" [attr.x]="xFor(0) + 8" [attr.y]="yFor(startKg) - 8">
+            {{ startKg | number: '1.1-1' }} Kg
+          </text>
+          <text
+            class="point-label"
+            [attr.x]="xFor(weightPoints.length - 1) - 8"
+            [attr.y]="yFor(endKg) - 8"
+            text-anchor="end"
+          >
+            {{ endKg | number: '1.1-1' }} Kg
+          </text>
+
+          @for (label of xLabels; track label; let i = $index) {
+            <text class="tick x-tick" [attr.x]="xLabelAt(i)" [attr.y]="plotBottom + 18" text-anchor="middle">
+              {{ label }}
+            </text>
+          }
+        </svg>
+      </div>
+    </section>
+
+    <section class="card milestone">
+      <p class="eyebrow">Your Next Milestone</p>
+      <h3>Reach {{ targetKg }} Kg</h3>
+      <p class="milestone-meta">{{ lostKg }} of {{ goalLoss }} Kg Lost · {{ progressPct }}% Complete</p>
+      <div class="bar" aria-hidden="true">
+        <span [style.width.%]="progressPct"></span>
+      </div>
+      <p class="muted">Just {{ remainingKg }} Kg To Your Target. Keep The Habit Going.</p>
+    </section>
+
+    <section class="card records">
+      <div class="card-head">
+        <h3>Stronger Than Last Time</h3>
+        <p class="muted">Personal records</p>
+      </div>
+      <ul>
+        @for (record of records; track record.lift) {
+          <li>
+            <div>
+              <p>{{ record.lift }}</p>
+              <p class="gain">{{ record.gain }}</p>
+            </div>
+            <p class="pr">{{ record.value }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="card consistency">
+      <h3>Consistency Is Your Superpower</h3>
+      <p class="eyebrow">November Activity</p>
+      <div class="calendar" aria-label="November activity calendar">
+        @for (entry of novemberDays; track entry.day) {
+          <span [class.on]="entry.active">{{ entry.day }}</span>
+        }
+      </div>
+      <p class="footer-meta">{{ activeDayCount }} Active Days · 12-Day Current Streak</p>
+    </section>
+  </div>
+
+  <aside class="banner">
+    <div>
+      <h3>Down {{ lostKg }} Kg. Up In Strength.</h3>
+      <p>Your Routine Is Working. Keep Showing Up For The Next Version Of You.</p>
+    </div>
+    <button type="button" class="share">Share Progress →</button>
+  </aside>
+
+  @if (logged()) {
+    <p class="status" role="status">Progress logged for today. Nice work.</p>
+  }
+</section>
