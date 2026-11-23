@@ -101,7 +101,7 @@ export class ClassScheduleComponent {
 
   protected readonly bookedCount = this.booking.bookedCount;
 
-  protected onViewSelect(next: CalendarView): void {
+  onViewSelect(next: CalendarView): void {
     if (next === 'today') {
       this.jumpToday();
       return;
@@ -112,22 +112,22 @@ export class ClassScheduleComponent {
     }
   }
 
-  protected shiftWeek(direction: -1 | 1): void {
+  shiftWeek(direction: -1 | 1): void {
     const index = this.days.findIndex((day) => day.id === this.focusDayId());
     const next = this.days[Math.min(this.days.length - 1, Math.max(0, index + direction))];
     this.focusDayId.set(next.id);
   }
 
-  protected jumpToday(): void {
+  jumpToday(): void {
     this.focusDayId.set('sat');
     this.view.set('week');
   }
 
-  protected eventsFor(dayId: string, time: string): ScheduleEvent[] {
+  eventsFor(dayId: string, time: string): ScheduleEvent[] {
     return EVENTS.filter((event) => event.dayId === dayId && event.time === time);
   }
 
-  protected openEvent(event: ScheduleEvent): void {
+  openEvent(event: ScheduleEvent): void {
     if (event.classId) {
       void this.router.navigate(['/classes', event.classId]);
       return;
@@ -137,14 +137,14 @@ export class ClassScheduleComponent {
     }
   }
 
-  protected openTodayWorkout(): void {
+  openTodayWorkout(): void {
     const event = this.todayEvent();
     if (event.workoutId) {
       void this.router.navigate(['/workouts', event.workoutId]);
     }
   }
 
-  protected manageBooking(): void {
+  manageBooking(): void {
     const next = this.upNext();
     if (next.classId) {
       void this.router.navigate(['/classes', next.classId]);
@@ -153,16 +153,16 @@ export class ClassScheduleComponent {
     void this.router.navigateByUrl('/classes');
   }
 
-  protected addWorkout(): void {
+  addWorkout(): void {
     this.added.set(true);
     void this.router.navigateByUrl('/workouts');
   }
 
-  protected connectCalendar(): void {
+  connectCalendar(): void {
     this.synced.set(true);
   }
 
-  protected kindLabel(kind: EventKind): string {
+  kindLabel(kind: EventKind): string {
     switch (kind) {
       case 'completed':
         return 'Done';
