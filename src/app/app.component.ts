@@ -36,6 +36,7 @@ export class AppComponent {
       !path.startsWith('/classes') &&
       !path.startsWith('/progress') &&
       !path.startsWith('/profile') &&
+      !path.startsWith('/admin') &&
       !path.startsWith('/onboarding')
     );
   });

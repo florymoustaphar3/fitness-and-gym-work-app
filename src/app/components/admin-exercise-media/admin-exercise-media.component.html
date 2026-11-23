@@ -1,0 +1,49 @@
+<section class="admin">
+  <header class="heading">
+    <div>
+      <h2>Exercise videos</h2>
+      <p>Upload a demo of up to {{ maxSeconds }} seconds for each exercise. Members only see the videos.</p>
+    </div>
+    <p class="crumb">FitMaker / Admin</p>
+  </header>
+
+  @if (message(); as note) {
+    <p class="banner" role="status">{{ note }}</p>
+  }
+
+  <ul class="list">
+    @for (item of items(); track item.key) {
+      <li>
+        <div class="copy">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.muscle }}</p>
+        </div>
+
+        <div class="preview">
+          @if (item.objectUrl; as src) {
+            <video [src]="src" muted loop playsinline controls preload="metadata"></video>
+          } @else {
+            <p class="empty">No video</p>
+          }
+        </div>
+
+        <div class="actions">
+          <label class="upload">
+            {{ item.hasVideo ? 'Replace video' : 'Upload video' }}
+            <input
+              type="file"
+              accept="video/*"
+              [disabled]="busyKey() === item.key"
+              (change)="onFile(item, $event)"
+            />
+          </label>
+          @if (item.hasVideo) {
+            <button type="button" class="ghost" [disabled]="busyKey() === item.key" (click)="remove(item)">
+              Remove
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+</section>

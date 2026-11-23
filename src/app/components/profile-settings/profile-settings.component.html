@@ -64,6 +64,14 @@
       </section>
     </div>
 
+    @if (isAdmin()) {
+      <section class="panel admin-panel">
+        <h3>Admin</h3>
+        <p class="admin-copy">Upload short exercise demos. Members never see this screen.</p>
+        <button type="button" class="admin-link" (click)="openExerciseVideos()">Manage exercise videos</button>
+      </section>
+    }
+
     <div class="save-row">
       <button type="submit" class="save">Save profile</button>
       @if (message(); as error) {

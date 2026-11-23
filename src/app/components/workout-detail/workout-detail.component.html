@@ -64,13 +64,28 @@
         <p>{{ item.restLabel }}</p>
       </div>
       <ol class="lineup">
-        @for (exercise of numberedLineup(); track exercise.number) {
-          <li>
-            <span class="num">{{ exercise.number }}</span>
-            <span class="name">{{ exercise.name }}</span>
-            <span class="muscle">{{ exercise.muscle }}</span>
-            <span class="sets">{{ exercise.sets }} × {{ exercise.reps }}</span>
-            <span class="more" aria-hidden="true">›</span>
+        @for (exercise of numberedLineup(); track exercise.key) {
+          <li [class.open]="openExercise() === exercise.key">
+            <button
+              type="button"
+              class="row"
+              [attr.aria-expanded]="openExercise() === exercise.key"
+              (click)="toggleExercise(exercise.key)"
+            >
+              <span class="num">{{ exercise.number }}</span>
+              <span class="name">{{ exercise.name }}</span>
+              <span class="muscle">{{ exercise.muscle }}</span>
+              <span class="sets">{{ exercise.sets }} × {{ exercise.reps }}</span>
+              <span class="more" [class.more-open]="openExercise() === exercise.key" aria-hidden="true"></span>
+            </button>
+            @if (openExercise() === exercise.key) {
+              <app-exercise-step
+                [name]="exercise.name"
+                [muscle]="exercise.muscle"
+                [sets]="exercise.sets"
+                [reps]="exercise.reps"
+              />
+            }
           </li>
         }
       </ol>
