@@ -101,9 +101,13 @@ export class ClassScheduleComponent {
 
   protected readonly bookedCount = this.booking.bookedCount;
 
-  protected selectView(view: CalendarView): void {
-    this.view.set(view);
-    if (view === 'today' || view === 'day') {
+  protected onViewSelect(next: CalendarView): void {
+    if (next === 'today') {
+      this.jumpToday();
+      return;
+    }
+    this.view.set(next);
+    if (next === 'day') {
       this.focusDayId.set('sat');
     }
   }
