@@ -1,13 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { PersonalRecordsComponent } from '../../components/personal-records/personal-records.component';
-import { ProgressChartComponent } from '../../components/progress-chart/progress-chart.component';
-import { WeeklyGoalsComponent } from '../../components/weekly-goals/weekly-goals.component';
+import { MyProgressComponent } from '../../components/my-progress/my-progress.component';
 import { AppShellComponent } from '../../layout/app-shell/app-shell.component';
 
 @Component({
   selector: 'app-progress-page',
-  imports: [AppShellComponent, ProgressChartComponent, WeeklyGoalsComponent, PersonalRecordsComponent],
+  imports: [AppShellComponent, MyProgressComponent],
   templateUrl: './progress-page.component.html',
   styleUrl: './progress-page.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
