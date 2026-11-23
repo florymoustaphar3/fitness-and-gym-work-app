@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/auth/admin.guard';
 import { authGuard } from './core/auth/auth.guard';
+import { ExerciseMediaPageComponent } from './pages/admin/exercise-media/exercise-media-page.component';
 import { ClassBookingPageComponent } from './pages/classes/class-booking-page.component';
 import { ClassSchedulePageComponent } from './pages/class-schedule/class-schedule-page.component';
 import { DashboardPageComponent } from './pages/dashboard/dashboard-page.component';
@@ -29,6 +31,11 @@ export const routes: Routes = [
   { path: 'classes/:id', component: ClassBookingPageComponent, canActivate: [authGuard] },
   { path: 'progress', component: ProgressPageComponent, canActivate: [authGuard] },
   { path: 'profile', component: ProfilePageComponent, canActivate: [authGuard] },
+  {
+    path: 'admin/exercise-videos',
+    component: ExerciseMediaPageComponent,
+    canActivate: [authGuard, adminGuard],
+  },
   { path: 'onboarding', component: OnboardingPageComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' },
 ];

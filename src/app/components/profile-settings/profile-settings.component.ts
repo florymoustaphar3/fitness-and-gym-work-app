@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { SessionService } from '../../core/auth/session.service';
 
 type TrainingGoal = 'Build muscle' | 'Lose fat' | 'Get stronger' | 'Stay consistent';
@@ -23,7 +24,9 @@ const GOALS: TrainingGoal[] = ['Build muscle', 'Lose fat', 'Get stronger', 'Stay
 export class ProfileSettingsComponent {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly session = inject(SessionService);
+  private readonly router = inject(Router);
 
+  protected readonly isAdmin = this.session.isAdmin;
   protected readonly goals = GOALS;
   protected readonly name = signal('');
   protected readonly email = signal('');
@@ -79,6 +82,10 @@ export class ProfileSettingsComponent {
   protected toggleReminders(): void {
     this.reminders.update((on) => !on);
     this.saved.set(false);
+  }
+
+  protected openExerciseVideos(): void {
+    void this.router.navigateByUrl('/admin/exercise-videos');
   }
 
   protected save(): void {

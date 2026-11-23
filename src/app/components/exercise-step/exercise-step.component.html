@@ -1,0 +1,16 @@
+<article class="step" [attr.aria-label]="name() + ' demo'">
+  <div class="copy">
+    <p class="eyebrow">{{ muscle() }} · {{ sets() }} × {{ reps() }}</p>
+    <h4>{{ name() }}</h4>
+  </div>
+
+  <div class="demo">
+    @if (loading()) {
+      <p class="empty">Loading demo…</p>
+    } @else if (videoUrl(); as src) {
+      <video [src]="src" autoplay muted loop playsinline controls preload="metadata" [attr.aria-label]="name() + ' demo'"></video>
+    } @else {
+      <p class="empty">No demo video for this exercise yet.</p>
+    }
+  </div>
+</article>
