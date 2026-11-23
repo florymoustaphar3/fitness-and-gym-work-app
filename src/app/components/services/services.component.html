@@ -1,4 +1,4 @@
-<section class="services-main" aria-labelledby="services-title">
+<section id="services" class="services-main" aria-labelledby="services-title">
   <header class="services-header">
     <h2 id="services-title" class="services-title">
       Our <span class="services-title-accent">Services</span>
@@ -9,8 +9,8 @@
   </header>
 
   <ul class="services-list">
-    @for (service of services; track service.name) {
-      <li class="service-card">
+    @for (service of services; track service.id) {
+      <li class="service-card" [id]="service.id">
         <div class="service-body">
           <h3 class="service-name">{{ service.name }}</h3>
           <p class="service-text">{{ service.text }}</p>

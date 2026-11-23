@@ -30,11 +30,12 @@ export class AppComponent {
       path !== '/signup' &&
       !path.startsWith('/dashboard') &&
       !path.startsWith('/workouts') &&
-      !path.startsWith('/leaderboard') &&
-      !path.startsWith('/nutrition') &&
       !path.startsWith('/schedule') &&
       !path.startsWith('/classes') &&
       !path.startsWith('/progress') &&
+      !path.startsWith('/nutrition') &&
+      !path.startsWith('/messages') &&
+      !path.startsWith('/leaderboard') &&
       !path.startsWith('/profile') &&
       !path.startsWith('/admin') &&
       !path.startsWith('/onboarding')

@@ -37,6 +37,6 @@ export class DashboardPageComponent {
   private readonly title = inject(Title);
 
   constructor() {
-    this.title.setTitle('My Dashboard | FitMaker');
+    this.title.setTitle('Overview | FitMaker');
   }
 }

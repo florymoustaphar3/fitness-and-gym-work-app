@@ -23,7 +23,7 @@
               role="tab"
               [class.on]="view() === item"
               [attr.aria-selected]="view() === item"
-              (click)="item === 'today' ? jumpToday() : selectView(item)"
+              (click)="onViewSelect(item)"
             >
               {{ item === 'today' ? 'Today' : item === 'day' ? 'Day' : item === 'week' ? 'Week' : 'Month' }}
             </button>

@@ -14,6 +14,6 @@ export class ClassBookingPageComponent {
   private readonly title = inject(Title);
 
   constructor() {
-    this.title.setTitle('Class Booking | FitMaker');
+    this.title.setTitle('Classes | FitMaker');
   }
 }

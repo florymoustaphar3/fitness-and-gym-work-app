@@ -75,12 +75,14 @@
   border: 1px solid fade(@color-primary, 22%);
   border-radius: @radius;
   background: fade(@color-black, 55%);
+  scroll-margin-top: 96px;
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 
-  &:hover {
+  &:hover,
+  &:target {
     transform: translateY(-4px);
     border-color: fade(@color-primary, 55%);
     box-shadow: 0 16px 36px fade(@color-black, 45%);
