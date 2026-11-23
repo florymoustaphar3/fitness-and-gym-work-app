@@ -7,7 +7,7 @@ import { SessionService } from '../../core/auth/session.service';
 
 interface ShellLink {
   label: string;
-  icon: 'overview' | 'workouts' | 'schedule' | 'progress' | 'nutrition' | 'messages' | 'leaderboard';
+  icon: 'overview' | 'workouts' | 'schedule' | 'classes' | 'progress' | 'nutrition' | 'messages' | 'leaderboard';
   path?: string;
 }
 
@@ -42,7 +42,8 @@ export class AppShellComponent {
   protected readonly primaryNav: ShellLink[] = [
     { label: 'Overview', icon: 'overview', path: '/dashboard' },
     { label: 'My Workouts', icon: 'workouts', path: '/workouts' },
-    { label: 'Classes', icon: 'schedule', path: '/classes' },
+    { label: 'Schedule', icon: 'schedule', path: '/schedule' },
+    { label: 'Classes', icon: 'classes', path: '/classes' },
     { label: 'My Progress', icon: 'progress', path: '/progress' },
   ];
 

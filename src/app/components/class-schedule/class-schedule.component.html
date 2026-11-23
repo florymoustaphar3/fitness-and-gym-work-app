@@ -1,68 +1,136 @@
 <section class="schedule">
   <header class="heading">
     <div>
-      <h2>Class schedule</h2>
-      <p>Pick a session and hold your spot.</p>
+      <h2>Schedule</h2>
+      <p>Make Time For Your Strongest Self.</p>
     </div>
     <p class="crumb">FitMaker / Schedule</p>
   </header>
 
-  <div class="days" role="tablist" aria-label="Days this week">
-    @for (entry of days; track entry.id) {
-      <button
-        type="button"
-        role="tab"
-        [class.on]="entry.id === selectedId()"
-        [attr.aria-selected]="entry.id === selectedId()"
-        (click)="selectDay(entry.id)"
-      >
-        {{ entry.short }}
-        <small>{{ entry.date }}</small>
-      </button>
-    }
-  </div>
+  <div class="layout">
+    <div class="main">
+      <div class="controls">
+        <div class="week-nav">
+          <button type="button" class="nav-btn" aria-label="Previous day" (click)="shiftWeek(-1)">←</button>
+          <p>{{ weekLabel }}</p>
+          <button type="button" class="nav-btn" aria-label="Next day" (click)="shiftWeek(1)">→</button>
+        </div>
 
-  <div class="toolbar">
-    <p>
-      {{ day().label }}@if (day().id === todayId) { · Today }
-      <span>{{ bookedCount() }} booked this week</span>
-    </p>
-    <div class="filters">
-      <button type="button" [class.on]="!bookedOnly()" (click)="showBooked(false)">All classes</button>
-      <button type="button" [class.on]="bookedOnly()" (click)="showBooked(true)">Booked</button>
+        <div class="view-toggles" role="tablist" aria-label="Calendar view">
+          @for (item of views; track item) {
+            <button
+              type="button"
+              role="tab"
+              [class.on]="view() === item"
+              [attr.aria-selected]="view() === item"
+              (click)="item === 'today' ? jumpToday() : selectView(item)"
+            >
+              {{ item === 'today' ? 'Today' : item === 'day' ? 'Day' : item === 'week' ? 'Week' : 'Month' }}
+            </button>
+          }
+        </div>
+
+        <button type="button" class="add" (click)="addWorkout()">+ Add workout</button>
+      </div>
+
+      <div class="calendar" [class.day-only]="view() === 'day' || view() === 'today'">
+        <div class="cal-head">
+          <span class="corner"></span>
+          @for (day of days; track day.id) {
+            <button
+              type="button"
+              class="day-head"
+              [class.on]="day.id === focusDayId()"
+              (click)="focusDayId.set(day.id)"
+            >
+              <span>{{ day.short }}</span>
+              <strong>{{ day.date }}</strong>
+            </button>
+          }
+        </div>
+
+        <div class="cal-body">
+          @for (hour of hours; track hour) {
+            <div class="row">
+              <p class="hour">{{ hour }}</p>
+              @for (day of days; track day.id) {
+                <div class="cell" [class.focus]="day.id === focusDayId()">
+                  @for (event of eventsFor(day.id, hour); track event.id) {
+                    <button
+                      type="button"
+                      class="event"
+                      [class]="event.kind"
+                      (click)="openEvent(event)"
+                    >
+                      <span class="event-title">{{ event.title }}</span>
+                      <span class="event-meta">
+                        @if (event.kind === 'completed') {
+                          ✓ Done
+                        } @else {
+                          {{ kindLabel(event.kind) }}
+                        }
+                      </span>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="legend">
+          <span><i class="dot completed"></i> Completed</span>
+          <span><i class="dot planned"></i> Planned Workout</span>
+          <span><i class="dot booked"></i> Booked Class</span>
+        </div>
+      </div>
+
+      <section class="week-stats">
+        <h3>A Strong Week, One Session At A Time.</h3>
+        <ul>
+          @for (stat of stats; track stat.label) {
+            <li>
+              <strong>{{ stat.value }}</strong>
+              <span>{{ stat.label }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      @if (added()) {
+        <p class="status" role="status">Opening workouts to add your next session.</p>
+      }
     </div>
-  </div>
 
-  <div class="list">
-    @for (session of classes(); track session.id) {
-      <article class="class">
-        <div class="when">
-          <p class="time">{{ session.time }}</p>
-          <p class="mins">{{ session.minutes }} min</p>
-        </div>
-        <div class="body">
-          <p class="tag">{{ session.category }}</p>
-          <h3>{{ session.name }}</h3>
-          <p class="meta">
-            <img [src]="session.coachImage" [alt]="session.coach" />
-            {{ session.coach }} · {{ session.studio }}
-          </p>
-        </div>
-        <div class="actions">
-          <p class="spots">{{ spotsLeft(session) }} spots left</p>
-          <button
-            type="button"
-            class="book"
-            [class.booked]="isBooked(session.id)"
-            (click)="openBooking(session.id)"
-          >
-            {{ isBooked(session.id) ? 'Manage booking' : 'Book class' }}
-          </button>
-          <a [routerLink]="['/workouts', session.workoutId]">View workout</a>
-        </div>
-      </article>
-    } @empty {
-      <p class="empty">No booked classes on {{ day().label }}.</p>
-    }
+    <aside class="side">
+      <section class="card today">
+        <p class="eyebrow">Today’s Schedule</p>
+        <h3>Today, {{ focusDay().short }} {{ focusDay().date }}</h3>
+        <img src="/images/service-weight.jpg" [alt]="todayEvent().title" />
+        <p class="session-name">{{ todayEvent().title === 'Upper Body' ? 'Upper Body Strength' : todayEvent().title }}</p>
+        <p class="session-meta">10:00 AM · 45 Min · Sam Cole</p>
+        <button type="button" class="primary" (click)="openTodayWorkout()">View workout</button>
+        <p class="follow">10:50 AM / Stretch &amp; Recover</p>
+      </section>
+
+      <section class="card next">
+        <p class="eyebrow">Up Next</p>
+        <h3>{{ upNext().title }}</h3>
+        <p class="session-meta">
+          {{ upNextDay().short }}, Nov {{ upNextDay().date }} · 10:00–10:30 AM
+        </p>
+        <p class="session-meta">Live Online · {{ bookedCount() }} booked this week</p>
+        <button type="button" class="link" (click)="manageBooking()">Manage Booking →</button>
+      </section>
+
+      <section class="card sync">
+        <p class="eyebrow">Never Miss A Session</p>
+        <h3>Connect Calendar</h3>
+        <p class="muted">Sync FitMaker with your phone calendar so reminders land where you already look.</p>
+        <button type="button" class="secondary" (click)="connectCalendar()">
+          {{ synced() ? 'Calendar connected' : 'Connect Calendar' }}
+        </button>
+      </section>
+    </aside>
   </div>
 </section>
