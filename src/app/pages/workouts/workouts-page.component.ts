@@ -14,6 +14,6 @@ export class WorkoutsPageComponent {
   private readonly title = inject(Title);
 
   constructor() {
-    this.title.setTitle('Workout Cards | FitMaker');
+    this.title.setTitle('My Workouts | FitMaker');
   }
 }

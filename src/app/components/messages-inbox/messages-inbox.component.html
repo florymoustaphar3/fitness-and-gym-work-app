@@ -1,0 +1,21 @@
+<section class="inbox">
+  <header class="heading">
+    <div>
+      <h2>Messages</h2>
+      <p>Coach notes and class updates in one place.</p>
+    </div>
+    <p class="crumb">FitMaker / Messages</p>
+  </header>
+
+  <ul class="list">
+    @for (message of messages; track message.id) {
+      <li [class.unread]="message.unread">
+        <div>
+          <p class="from">{{ message.from }}</p>
+          <p class="preview">{{ message.preview }}</p>
+        </div>
+        <p class="when">{{ message.when }}</p>
+      </li>
+    }
+  </ul>
+</section>

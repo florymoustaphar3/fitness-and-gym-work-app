@@ -8,7 +8,7 @@ import { SessionService } from '../../core/auth/session.service';
 interface ShellLink {
   label: string;
   icon: 'overview' | 'workouts' | 'schedule' | 'classes' | 'progress' | 'nutrition' | 'messages' | 'leaderboard';
-  path?: string;
+  path: string;
 }
 
 @Component({
@@ -25,9 +25,10 @@ export class AppShellComponent {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
 
-  readonly title = input('My Dashboard');
+  readonly title = input('Overview');
 
   protected readonly menuOpen = signal(false);
+  protected readonly searchQuery = signal('');
   protected readonly currentUser = this.session.currentUser;
 
   private readonly url = toSignal(
@@ -39,17 +40,14 @@ export class AppShellComponent {
     { initialValue: this.router.url },
   );
 
-  protected readonly primaryNav: ShellLink[] = [
+  protected readonly workspaceNav: ShellLink[] = [
     { label: 'Overview', icon: 'overview', path: '/dashboard' },
     { label: 'My Workouts', icon: 'workouts', path: '/workouts' },
     { label: 'Schedule', icon: 'schedule', path: '/schedule' },
     { label: 'Classes', icon: 'classes', path: '/classes' },
     { label: 'My Progress', icon: 'progress', path: '/progress' },
-  ];
-
-  protected readonly secondaryNav: ShellLink[] = [
     { label: 'Nutrition', icon: 'nutrition', path: '/nutrition' },
-    { label: 'Messages', icon: 'messages' },
+    { label: 'Messages', icon: 'messages', path: '/messages' },
     { label: 'Leaderboard', icon: 'leaderboard', path: '/leaderboard' },
   ];
 
@@ -64,6 +62,18 @@ export class AppShellComponent {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  protected onSearchInput(event: Event): void {
+    const value = event.target instanceof HTMLInputElement ? event.target.value : '';
+    this.searchQuery.set(value);
+  }
+
+  protected submitSearch(event: Event): void {
+    event.preventDefault();
+    const query = this.searchQuery().trim();
+    this.closeMenu();
+    void this.router.navigate(['/workouts'], query ? { queryParams: { q: query } } : {});
   }
 
   protected logOut(): void {
