@@ -5,6 +5,7 @@ import { SessionService } from '../../core/auth/session.service';
 interface NavLink {
   label: string;
   path: string;
+  fragment?: string;
 }
 
 interface NavItem extends NavLink {
@@ -33,23 +34,25 @@ export class HeaderComponent {
     { label: 'Home', path: '/' },
     {
       label: 'Programs',
-      path: '/programs',
+      path: '/',
+      fragment: 'services',
       children: [
-        { label: 'Strength Training', path: '/programs/strength' },
-        { label: 'Weight Loss', path: '/programs/weight-loss' },
-        { label: 'Cardio & Endurance', path: '/programs/cardio' },
+        { label: 'Strength Training', path: '/', fragment: 'services' },
+        { label: 'Weight Loss', path: '/', fragment: 'services' },
+        { label: 'Cardio & Endurance', path: '/', fragment: 'services' },
       ],
     },
     {
       label: 'Coaching',
-      path: '/coaching',
+      path: '/',
+      fragment: 'trainers',
       children: [
-        { label: 'Personal Coaching', path: '/coaching/personal' },
-        { label: 'Online Coaching', path: '/coaching/online' },
+        { label: 'Personal Coaching', path: '/', fragment: 'trainers' },
+        { label: 'Online Coaching', path: '/', fragment: 'trainers' },
       ],
     },
-    { label: 'Membership', path: '/membership' },
-    { label: 'About Us', path: '/about' },
+    { label: 'Membership', path: '/', fragment: 'plans' },
+    { label: 'About Us', path: '/', fragment: 'faq' },
   ];
 
   protected readonly menuOpen = signal(false);

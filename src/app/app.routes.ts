@@ -8,6 +8,7 @@ import { DashboardPageComponent } from './pages/dashboard/dashboard-page.compone
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LeaderboardPageComponent } from './pages/leaderboard/leaderboard-page.component';
 import { LoginPageComponent } from './pages/login/login-page.component';
+import { MessagesPageComponent } from './pages/messages/messages-page.component';
 import { NutritionPageComponent } from './pages/nutrition/nutrition-page.component';
 import { OnboardingPageComponent } from './pages/onboarding/onboarding-page.component';
 import { ProfilePageComponent } from './pages/profile/profile-page.component';
@@ -25,12 +26,13 @@ export const routes: Routes = [
   { path: 'workouts', component: WorkoutsPageComponent, canActivate: [authGuard] },
   { path: 'workouts/filters', component: WorkoutFiltersPageComponent, canActivate: [authGuard] },
   { path: 'workouts/:id', component: WorkoutPageComponent, canActivate: [authGuard] },
-  { path: 'leaderboard', component: LeaderboardPageComponent, canActivate: [authGuard] },
-  { path: 'nutrition', component: NutritionPageComponent, canActivate: [authGuard] },
   { path: 'schedule', component: ClassSchedulePageComponent, canActivate: [authGuard] },
   { path: 'classes', component: ClassBookingPageComponent, canActivate: [authGuard] },
   { path: 'classes/:id', component: ClassBookingPageComponent, canActivate: [authGuard] },
   { path: 'progress', component: ProgressPageComponent, canActivate: [authGuard] },
+  { path: 'nutrition', component: NutritionPageComponent, canActivate: [authGuard] },
+  { path: 'messages', component: MessagesPageComponent, canActivate: [authGuard] },
+  { path: 'leaderboard', component: LeaderboardPageComponent, canActivate: [authGuard] },
   { path: 'profile', component: ProfilePageComponent, canActivate: [authGuard] },
   {
     path: 'admin/exercise-videos',
