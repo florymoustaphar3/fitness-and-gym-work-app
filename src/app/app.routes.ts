@@ -3,7 +3,6 @@ import { adminGuard } from './core/auth/admin.guard';
 import { authGuard } from './core/auth/auth.guard';
 import { ExerciseMediaPageComponent } from './pages/admin/exercise-media/exercise-media-page.component';
 import { ClassBookingPageComponent } from './pages/classes/class-booking-page.component';
-import { ClassSchedulePageComponent } from './pages/class-schedule/class-schedule-page.component';
 import { DashboardPageComponent } from './pages/dashboard/dashboard-page.component';
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LeaderboardPageComponent } from './pages/leaderboard/leaderboard-page.component';
@@ -27,7 +26,8 @@ export const routes: Routes = [
   { path: 'workouts/:id', component: WorkoutPageComponent, canActivate: [authGuard] },
   { path: 'leaderboard', component: LeaderboardPageComponent, canActivate: [authGuard] },
   { path: 'nutrition', component: NutritionPageComponent, canActivate: [authGuard] },
-  { path: 'schedule', component: ClassSchedulePageComponent, canActivate: [authGuard] },
+  { path: 'schedule', redirectTo: 'classes', pathMatch: 'full' },
+  { path: 'classes', component: ClassBookingPageComponent, canActivate: [authGuard] },
   { path: 'classes/:id', component: ClassBookingPageComponent, canActivate: [authGuard] },
   { path: 'progress', component: ProgressPageComponent, canActivate: [authGuard] },
   { path: 'profile', component: ProfilePageComponent, canActivate: [authGuard] },
